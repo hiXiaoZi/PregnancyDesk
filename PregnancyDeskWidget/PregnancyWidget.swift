@@ -16,7 +16,8 @@ import WidgetKit
 
 struct SnapshotEntry: TimelineEntry {
     let date: Date
-    let snapshot: WidgetSnapshot
+    /// 读不到共享快照时为 nil。此时不展示占位数据，改由视图给出未同步提示。
+    let snapshot: WidgetSnapshot?
 }
 
 struct SnapshotProvider: TimelineProvider {
@@ -26,14 +27,12 @@ struct SnapshotProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (SnapshotEntry) -> Void) {
-        let snapshot = WidgetSharedStore.load() ?? .placeholder
-        completion(SnapshotEntry(date: Date(), snapshot: snapshot))
+        completion(SnapshotEntry(date: Date(), snapshot: WidgetSharedStore.load()))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
         let now = Date()
-        let snapshot = WidgetSharedStore.load() ?? .placeholder
-        let entry = SnapshotEntry(date: now, snapshot: snapshot)
+        let entry = SnapshotEntry(date: now, snapshot: WidgetSharedStore.load())
 
         // 至少每 30 分钟刷新一次；跨天后立即刷新，保证打卡进度归零。
         let midnight = Calendar.current.nextDate(
@@ -59,7 +58,7 @@ struct PregnancyWidget: Widget {
                 .widgetURL(URL(string: "pregnancydesk://home?section=\(section(for: entry.snapshot))"))
                 .containerBackground(for: .widget) {
                     PregnancyAccent
-                        .headerGradient(weeks: entry.snapshot.weeks, days: entry.snapshot.days)
+                        .headerGradient(weeks: entry.snapshot?.weeks ?? 20, days: entry.snapshot?.days ?? 0)
                 }
         }
         .configurationDisplayName(Strings.Widget.displayName)
@@ -67,9 +66,9 @@ struct PregnancyWidget: Widget {
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 
-    /// 小/中/大统一跳到检查卡，便于一眼看到"下次产检"。
-    private func section(for snapshot: WidgetSnapshot) -> String {
-        snapshot.nextCheckName == nil ? "daily" : "check"
+    /// 小/中/大统一跳到检查卡，便于一眼看到"下次产检"；未同步时跳每日卡。
+    private func section(for snapshot: WidgetSnapshot?) -> String {
+        (snapshot?.nextCheckName) == nil ? "daily" : "check"
     }
 }
 
@@ -81,14 +80,49 @@ struct WidgetEntryView: View {
     let entry: SnapshotEntry
 
     var body: some View {
-        switch family {
-        case .systemSmall:
-            SmallWidgetView(snapshot: entry.snapshot)
-        case .systemMedium:
-            MediumWidgetView(snapshot: entry.snapshot)
-        default:
-            LargeWidgetView(snapshot: entry.snapshot)
+        if let snapshot = entry.snapshot {
+            switch family {
+            case .systemSmall:
+                SmallWidgetView(snapshot: snapshot)
+            case .systemMedium:
+                MediumWidgetView(snapshot: snapshot)
+            default:
+                LargeWidgetView(snapshot: snapshot)
+            }
+        } else {
+            WidgetUnavailableView()
         }
+    }
+}
+
+// MARK: - 未同步
+
+/// 首次安装、或签名方式不支持 App Group 时读不到快照。
+/// 此处不显示任何孕周数字，避免给出错误信息。
+struct WidgetUnavailableView: View {
+
+    private var textColor: Color { Color(hex: 0x3D3A3A) }
+    private var secondaryColor: Color { Color(hex: 0x8A8580) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: "heart.circle")
+                .font(.system(size: 22, weight: .regular))
+                .foregroundStyle(secondaryColor)
+
+            Text(Strings.Widget.unavailableTitle)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(textColor)
+
+            Text(Strings.Widget.unavailableHint)
+                .font(.system(size: 12, weight: .regular))
+                .foregroundStyle(secondaryColor)
+                .lineLimit(3)
+                .minimumScaleFactor(0.85)
+
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
 

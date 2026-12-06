@@ -411,6 +411,9 @@ enum Strings {
         static let noCheck = "近期暂无安排"
         static let daysUnit = "天"
         static let weeksUnit = "周"
+        /// 读不到 App 写入的快照时（如首次安装未打开过 App）不编造孕周，只做提示。
+        static let unavailableTitle = "暂未同步"
+        static let unavailableHint = "打开 App 后这里会显示孕周与打卡"
     }
 
     // MARK: - 问候语库（30 条，早晨/中午/晚上各 10 条）
