@@ -250,12 +250,12 @@ struct StatisticsView: View {
         }
     }
 
-    /// 心情纵轴（用表情代替数字）。
+    /// 心情纵轴（用表情代替数字）。刻度值与数据同为 Double，避免 Int/Double 混用错位。
     private var moodYAxis: some AxisContent {
-        AxisMarks(values: [1, 2, 3, 4, 5]) { value in
+        AxisMarks(values: [1.0, 2.0, 3.0, 4.0, 5.0]) { value in
             AxisGridLine().foregroundStyle(Palette.divider.opacity(0.6))
             AxisValueLabel {
-                if let raw = value.as(Int.self), let mood = Mood(rawValue: raw) {
+                if let level = value.as(Double.self), let mood = Mood(rawValue: Int(level)) {
                     Text(mood.emoji)
                 }
             }
