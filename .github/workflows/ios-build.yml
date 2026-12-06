@@ -98,18 +98,6 @@ jobs:
             > screenshots/app-log.txt || true
           ditto -c -k --sequesterRsrc --keepParent "$APP" "screenshots/$APP_NAME-simulator.zip"
 
-      - name: 单元测试
-        run: |
-          set -o pipefail
-          xcodebuild test \
-            -project "$APP_NAME.xcodeproj" \
-            -scheme "$APP_NAME" \
-            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
-            -derivedDataPath build \
-            -resultBundlePath build/TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO \
-            | tee xcodebuild-test.log
-
       - name: 打包未签名 ipa（供手机侧自签名安装）
         run: |
           set -euo pipefail
@@ -129,6 +117,18 @@ jobs:
           cp -R "$APP" Payload/
           zip -qry "dist/$APP_NAME-unsigned.ipa" Payload
           ls -lh "dist/$APP_NAME-unsigned.ipa"
+
+      - name: 单元测试
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project "$APP_NAME.xcodeproj" \
+            -scheme "$APP_NAME" \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild-test.log
 
       - name: 失败时把编译错误写回仓库
         if: failure()
@@ -155,6 +155,12 @@ jobs:
             echo ""
             echo '```'
             cat xcodebuild-build.log 2>/dev/null | tail -200
+            echo '```'
+            echo ""
+            echo "## 测试日志末尾 120 行"
+            echo ""
+            echo '```'
+            cat xcodebuild-test.log 2>/dev/null | tail -120
             echo '```'
             echo ""
             echo "## 工程可见的 scheme 与 target（排查用）"

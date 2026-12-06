@@ -93,7 +93,10 @@ final class NumberInputTests: XCTestCase {
     }
 
     func testOnlyOneDecimalPoint() {
-        XCTAssertEqual(NumberInput.sanitize("36.7.5", allowsDecimal: true), "36.75")
+        // 默认只保留 1 位小数：第二个小数点连同其后数字被丢弃
+        XCTAssertEqual(NumberInput.sanitize("36.7.5", allowsDecimal: true), "36.7")
+        // 允许 2 位小数时，第二个小数点被忽略而不是截断后面内容
+        XCTAssertEqual(NumberInput.sanitize("36.7.5", allowsDecimal: true, maxFractionDigits: 2), "36.75")
     }
 
     func testFractionDigitsLimited() {

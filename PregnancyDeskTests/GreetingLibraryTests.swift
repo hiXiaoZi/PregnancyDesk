@@ -22,17 +22,26 @@ final class GreetingLibraryTests: XCTestCase {
     }
 
     func testSameDayIsStable() {
-        let morningA = TestDate.day(2026, 12, 6)
-        var components = DateComponents()
-        components.year = 2026
-        components.month = 12
-        components.day = 6
-        components.hour = 8
-        let morningB = DateUtils.calendar.date(from: components)!
+        // 必须在同一时段内比较：不同时段的问候语取自不同列表，本就不同。
+        let calendar = DateUtils.calendar
+        func date(hour: Int) -> Date {
+            var components = DateComponents()
+            components.year = 2026
+            components.month = 12
+            components.day = 6
+            components.hour = hour
+            return calendar.date(from: components)!
+        }
 
         XCTAssertEqual(
-            GreetingLibrary.greeting(for: morningA),
-            GreetingLibrary.greeting(for: morningB)
+            GreetingLibrary.greeting(for: date(hour: 6)),
+            GreetingLibrary.greeting(for: date(hour: 10)),
+            "同一天同一时段的问候语应保持一致"
+        )
+        XCTAssertEqual(
+            GreetingLibrary.greeting(for: date(hour: 12)),
+            GreetingLibrary.greeting(for: date(hour: 16)),
+            "中午时段同样应在一天内稳定"
         )
     }
 
