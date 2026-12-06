@@ -31,3 +31,6 @@ output/
 
 # CI 诊断输出（由 ci-logs 分支承载）
 /ci/
+
+# CI 截图预览（由 ci-screens 分支承载）
+/preview/

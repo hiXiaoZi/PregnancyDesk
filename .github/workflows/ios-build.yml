@@ -98,6 +98,29 @@ jobs:
             > screenshots/app-log.txt || true
           ditto -c -k --sequesterRsrc --keepParent "$APP" "screenshots/$APP_NAME-simulator.zip"
 
+      - name: 发布截图预览到 ci-screens 分支
+        if: always()
+        run: |
+          set +e
+          rm -rf preview
+          mkdir -p preview
+          for f in screenshots/*.png; do
+            [ -e "$f" ] || continue
+            # 压缩到宽 1000px，便于用 raw 链接直接查看，避免仓库膨胀
+            sips -Z 1000 "$f" --out "preview/$(basename "$f")" > /dev/null
+          done
+          if [ -z "$(ls -A preview 2>/dev/null)" ]; then
+            echo "本次没有截图，跳过"
+            exit 0
+          fi
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -f preview
+          git status --short
+          git commit -m "chore(ci): 更新界面截图 [skip ci]" || echo "无内容变化"
+          git push --force origin HEAD:ci-screens || echo "推送失败（可能无写权限）"
+          echo "截图已发布到 ci-screens 分支"
+
       - name: 打包未签名 ipa（供手机侧自签名安装）
         run: |
           set -euo pipefail

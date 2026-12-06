@@ -194,6 +194,14 @@ git push -u origin main
 
 也可以在 Actions 页面点 **Run workflow** 手动触发。
 
+**构建失败时怎么排查**：流水线会在失败时把编译错误、日志尾部、`xcodebuild -list` 与可用模拟器清单写入仓库的 `ci-logs` 分支（文件 `ci/last-failure.md`），地址：
+
+```
+https://raw.githubusercontent.com/<账号>/<仓库名>/ci-logs/ci/last-failure.md
+```
+
+该分支不参与构建，也不会污染 `main`。默认分支上的 `ci/` 目录被 `.gitignore` 排除。
+
 ### 路径 B：Codemagic（也能直接出 ipa）
 
 到 codemagic.io 用 GitHub 账号登录，添加该仓库，选 `iOS` 工作流，构建命令填：
