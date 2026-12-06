@@ -81,12 +81,15 @@ PregnancyDesk/
 │   ├── Report/                       # 报告单归档、全屏查看、导入、编辑、存储
 │   ├── Shopping/                     # 购物分类详情、条目编辑
 │   ├── Settings/                     # 设置、统计、紧急信息、导出 PDF、提醒
+│   ├── Resources/
+│   │   └── Assets.xcassets/          # AppIcon（1024×1024）与 AccentColor
 │   └── Supporting/                   # Info.plist、entitlements
 ├── PregnancyDeskWidget/              # Widget Extension target
 ├── PregnancyDeskTests/               # 单元测试 target
 ├── Config/project.yml                # XcodeGen 规格
 ├── scripts/
 │   ├── generate_xcodeproj.py         # 生成 project.pbxproj
+│   ├── make_appicon.py               # 生成 Assets.xcassets 与图标 PNG
 │   └── validate_project.py           # 无 Xcode 环境下的结构校验
 └── docs/                             # 需求梳理、验收清单
 ```
@@ -117,11 +120,12 @@ PregnancyDesk/
 11. **每日任务定义表**：为支持"预置项可隐藏、自定义项可删"，拆出 `DailyTemplate` 保存定义，`DailyTask` 只存某天完成状态。
 12. **打卡计数**：`3 / 6` 为"当日已完成 / 当日任务总数"，喝水算 1 项，运动与护理按启用条目计。
 13. **面容 ID 时机**：冷启动必须解锁；后台停留超过 60 秒回前台重新解锁。
+14. **图标素材**：文档未提供图标与强调色，这里用脚本生成品牌渐变 + 进度环的 1024×1024 图标，并配置 AccentColor；替换 `AppIcon.png` 即可换成正式视觉稿。
 
 ## 6. 已知限制
 
-1. **本仓库在 Windows 环境生成，未经过 Xcode 实际编译**。已通过 `python scripts/validate_project.py` 校验工程结构（pbxproj 对象完整性、每个 Swift 文件归属、括号配平、文案引用、类型唯一性、无网络代码），但首次在 macOS 打开时仍可能出现个别编译告警，需以 Xcode 的编译结果为准。
-2. **无 AppIcon 资源**：仓库不含二进制图片资源，首次运行使用系统默认图标；正式发布需补 `Assets.xcassets`。
+1. **本仓库在 Windows 环境生成，未经过 Xcode 实际编译**。已通过 `python scripts/validate_project.py` 校验工程结构（pbxproj 对象完整性、每个 Swift 文件归属、括号配平、文案引用、类型唯一性、模块导入完整性、资源目录、无网络代码），但首次在 macOS 打开时仍可能出现个别编译告警，需以 Xcode 的编译结果为准。
+2. **图标为脚本生成的占位设计**：`Assets.xcassets` 已包含 1024×1024 的 AppIcon（品牌渐变 + 进度环，RGB 无 alpha）与 AccentColor，可直接构建出带图标的 App；若要换成正式视觉稿，替换 `AppIcon.appiconset/AppIcon.png` 即可，无需改工程配置。
 3. **面容 ID 与小组件需真机或带小组件的模拟器验证**；模拟器需先 `Features → Face ID → Enrolled` 才能测试解锁。
 4. **本地存储损坏时的兜底**：`ModelContainer` 创建失败会降级为内存容器（当次可用但不持久），不会崩溃，也不会静默删除用户数据。
 5. **PDF 中文字体**依赖系统 PingFang，字号与换行按 A4 计算；极大图片会单独占一页。
@@ -152,8 +156,11 @@ chore(project): 重新生成 Xcode 工程
 ## 9. 校验脚本
 
 ```bash
-python scripts/generate_xcodeproj.py   # 重新生成工程
-python scripts/validate_project.py     # 结构 + 源码静态校验
+python scripts/make_appicon.py          # 生成 Assets.xcassets 与图标（可重复执行）
+python scripts/generate_xcodeproj.py    # 重新生成工程
+python scripts/validate_project.py      # 结构 + 源码静态校验
 ```
 
-`validate_project.py` 检查项：pbxproj 括号与对象引用、每个 Swift 文件的 target 归属、非源码文件未混入 Sources、括号配平、`Strings.X.Y` 引用可解析、顶层类型不重复、无网络 API。
+`validate_project.py` 检查项：pbxproj 括号与对象引用、每个 Swift 文件的 target 归属、非源码文件未混入 Sources、括号配平、`Strings.X.Y` 引用可解析、顶层类型不重复、无网络 API、**使用某框架 API 必 import 对应模块**、**资源目录与图标尺寸/透明度合规且挂在 Resources 阶段**。
+
+图标由 `scripts/make_appicon.py` 纯 Python 生成（不依赖 Pillow），输出 1024×1024、颜色类型 2（RGB，无 alpha）的 PNG，符合 App Store 对图标的要求。
