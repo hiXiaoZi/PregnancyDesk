@@ -7,6 +7,7 @@
 //
 
 import PhotosUI
+import SwiftData
 import SwiftUI
 
 enum AvatarStore {

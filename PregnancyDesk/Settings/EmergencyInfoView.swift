@@ -6,6 +6,7 @@
 //  预产期、血型、过敏史；字段在本页编辑，右上角保存后生效。
 //
 
+import SwiftData
 import SwiftUI
 import UIKit
 
