@@ -154,4 +154,5 @@ jobs:
             build/TestResults.xcresult
             xcodebuild-*.log
           if-no-files-found: warn
-          retention-days: 14
+          # 自签名每 7 天要重装一次，产物需长期可取，故保留 90 天（平台上限）
+          retention-days: 90

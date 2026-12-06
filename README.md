@@ -233,6 +233,27 @@ MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面�
 
 免费证书的已知限制：不支持 App Groups，因此**小组件大概率读到空数据**；App 主体（首页、产检、每日、健康、报告、购物、设置、PDF 导出）不受影响。免费账号同时最多自签 3 个 App。
 
+#### 持续签名（7 天到期怎么办）
+
+7 天有效是免费证书的硬限制，工具能做的只是「到期前替你重签」。四种选择，按省心程度排序：
+
+| 方案 | 一次性准备 | 每 7 天要做的事 | 电脑需要常开 | 适用 |
+| --- | --- | --- | --- | --- |
+| **付费开发者账号 + Ad Hoc** | 注册 $99/年、登记 UDID | 无（证书 1 年） | 否 | 长期自用，最省心 |
+| **SideStore**（AltStore 分支） | 约 30 分钟，需生成 pairing file | 无感，手机端自动刷新 | 否 | 不想开电脑 |
+| **AltStore + AltServer** | 约 20 分钟，装 iTunes + AltServer | 无感，靠 AltServer 刷新 | 是（同 Wi-Fi） | 家里有常开的 PC |
+| **Sideloadly 手动重签** | 约 10 分钟 | 插线点一次，约 2 分钟 | 否 | 偶尔用、不想折腾 |
+
+`Sideloadly` 手动路线最简单：到期后重复「拖 ipa → 点 Start」，同一 Bundle ID 覆盖安装，本地数据保留。
+
+`AltStore` 自动路线：Windows 装非商店版 iTunes 与 iCloud（提供驱动）、装 AltServer，手机同 Wi-Fi 连接后 AltServer 负责续签；电脑关机或不在同一网络时不会续签。
+
+`SideStore` 自动路线：用 pairing file 让手机自己作为刷新主机，配 `LocalDevVPN` 在后台运行，无需电脑常驻；首次配对步骤比 AltStore 多一步。
+
+若打算长期使用，**付费账号（$99/年）比省下的 52 次重签更划算**，且能启用 App Groups 让小组件正常工作。
+
+产物的保留期已设为 90 天，续签时可直接复用同一份 `PregnancyDesk-unsigned.ipa`，不必重新构建。
+
 #### 想要小组件也正常
 
 需使用付费开发者账号（$99/年），改用 Ad Hoc：在开发者后台登记设备 UDID，为 App 与 Widget 两个 target 配置 `group.com.example.pregnancydesk` 对应的 App Group，`xcodebuild -exportArchive` 导出已签名 ipa 后用 Apple Configurator 或直接安装。
