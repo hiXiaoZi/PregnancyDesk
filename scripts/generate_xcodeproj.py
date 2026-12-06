@@ -77,7 +77,10 @@ class ProjectWriter:
     # ---------- 基础设施 ----------
 
     def add(self, section: str, object_id: str, body: str) -> None:
-        self.objects.setdefault(section, []).append(f"\t\t{object_id} = {body}")
+        # OpenStep plist 要求每个字典条目以 "};" 结尾，漏掉分号会导致
+        # Xcode 报 "missing semicolon in dictionary" 并判定工程损坏。
+        terminator = "" if body.rstrip().endswith(";") else ";"
+        self.objects.setdefault(section, []).append(f"\t\t{object_id} = {body}{terminator}")
 
     def file_ref(self, path: Path) -> str:
         if path in self.file_ref_ids:

@@ -63,6 +63,14 @@ def check_pbxproj() -> None:
     if missing:
         fail(f"pbxproj 引用了未定义的对象：{sorted(missing)[:5]}")
 
+    # OpenStep plist 语法：对象字典必须以 "};" 收尾。
+    # 缺分号时 Xcode 报 "missing semicolon in dictionary" 并判定工程损坏，
+    # 而括号仍然平衡，仅靠配平检查抓不到，故单独校验。
+    for index, line in enumerate(text.splitlines(), start=1):
+        if line.rstrip() == "\t\t}":
+            fail(f"pbxproj 第 {index} 行的对象字典缺少结尾分号（应为 '}};'）")
+            break
+
     # Sources 阶段中不允许出现 plist / entitlements
     sources_blocks = re.findall(
         r"isa = PBXSourcesBuildPhase;.*?files = \((.*?)\);", text, flags=re.S

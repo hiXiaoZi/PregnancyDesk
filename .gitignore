@@ -28,3 +28,6 @@ Packages/
 *.log
 *.tmp
 output/
+
+# CI 诊断输出（由 ci-logs 分支承载）
+/ci/

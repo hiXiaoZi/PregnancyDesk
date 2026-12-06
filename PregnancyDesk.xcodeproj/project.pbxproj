@@ -9,307 +9,307 @@
 		2B70E22B81E716B0C2A54136 = {
 			isa = PBXBuildFile;
 			fileRef = A2BB0AA846CDE7A56430FC4A /* AppLockGate.swift */;
-		}
+		};
 		D122CF0976541CEE9FEBE41C = {
 			isa = PBXBuildFile;
 			fileRef = 4FF6DB96961A7A08B17304DF /* PregnancyDeskApp.swift */;
-		}
+		};
 		7C7BACCDCB963E214F4A77C4 = {
 			isa = PBXBuildFile;
 			fileRef = 5A43483145169E7FCD614A3B /* RootView.swift */;
-		}
+		};
 		7A88CD762E1B7AB5B4FFE0AE = {
 			isa = PBXBuildFile;
 			fileRef = 40ACB081D18299093954BB9D /* CheckDetailView.swift */;
-		}
+		};
 		20CC27BC73472B23C15F2719 = {
 			isa = PBXBuildFile;
 			fileRef = C46B2761290841E4B44F830A /* CheckListView.swift */;
-		}
+		};
 		438E8948D979E4BED91A19BB = {
 			isa = PBXBuildFile;
 			fileRef = B3C23E1A668420A1E0B260B4 /* CameraPicker.swift */;
-		}
+		};
 		24EC384959F23252A6223308 = {
 			isa = PBXBuildFile;
 			fileRef = 1BADD981729B6CE828038846 /* DateFieldRow.swift */;
-		}
+		};
 		755AAB702CDA9890B4567D68 = {
 			isa = PBXBuildFile;
 			fileRef = 45C123125473B47F59CD1357 /* DateUtils.swift */;
-		}
+		};
 		9E8D153248A367C5B52B2E59 = {
 			isa = PBXBuildFile;
 			fileRef = EB127F30CFC4534027B5F76B /* DesignToken.swift */;
-		}
+		};
 		320FCE6EE0C262590E30481D = {
 			isa = PBXBuildFile;
 			fileRef = 1E93E0F3132FFC07EA60D24E /* Haptics.swift */;
-		}
+		};
 		B51D3AE954DD506B5EB9812D = {
 			isa = PBXBuildFile;
 			fileRef = E9967EEBB5F8AAFF46CBFA18 /* ImageLoader.swift */;
-		}
+		};
 		2091AF2D8762F1551533D435 = {
 			isa = PBXBuildFile;
 			fileRef = 26877391D4F2C14C31B7384F /* NotificationScheduler.swift */;
-		}
+		};
 		82B665C062A66E917D871BCC = {
 			isa = PBXBuildFile;
 			fileRef = AD220F8551DF32518694BB31 /* PDFExporter.swift */;
-		}
+		};
 		B21CB572BC5493AD364EA910 = {
 			isa = PBXBuildFile;
 			fileRef = 48BFDD4C4D7157DDA1B72BFE /* PermissionManager.swift */;
-		}
+		};
 		4AEE9338E3C48B175C53B5A6 = {
 			isa = PBXBuildFile;
 			fileRef = 66A544167AF8BE013017A9CF /* ShareSheet.swift */;
-		}
+		};
 		011E6570AC67F76C06083A98 = {
 			isa = PBXBuildFile;
 			fileRef = 4BE31C921DAF72054B74C7D9 /* Strings.swift */;
-		}
+		};
 		8DDEC8B495A1A0F75B7B1A03 = {
 			isa = PBXBuildFile;
 			fileRef = BA529A838D34D7BBE02A9078 /* ToastQueue.swift */;
-		}
+		};
 		178F3479FB28AE52C2FDCE0E = {
 			isa = PBXBuildFile;
 			fileRef = D08C7FE4CCBA4F878D269DD2 /* ViewComponents.swift */;
-		}
+		};
 		777D8CF0348ADEC7A661B463 = {
 			isa = PBXBuildFile;
 			fileRef = 0FB59E62F25F7FE68C6B0DAB /* PregnancyColorScale.swift */;
-		}
+		};
 		3576EB69F73D32EF1B34B764 = {
 			isa = PBXBuildFile;
 			fileRef = B9DC1D83FE39FA4716288B71 /* WidgetSnapshot.swift */;
-		}
+		};
 		C3C0A39536CFF3B2557FCE46 = {
 			isa = PBXBuildFile;
 			fileRef = 8B5BF26B503FEDC4B7928C21 /* WidgetSnapshotWriter.swift */;
-		}
+		};
 		7089AF485A2847EC8DDC9FB3 = {
 			isa = PBXBuildFile;
 			fileRef = E231C38658A625117F68794B /* DailyCardView.swift */;
-		}
+		};
 		08DD92B9F435D3CBD766CB39 = {
 			isa = PBXBuildFile;
 			fileRef = F336E8D632CFBD388F9261B9 /* DailyManageView.swift */;
-		}
+		};
 		464AFB2770E1D1F91762575A = {
 			isa = PBXBuildFile;
 			fileRef = 76B2C200417B0AAFA22AB088 /* DailyService.swift */;
-		}
+		};
 		382DA8747A5DCBB1D5E6227D = {
 			isa = PBXBuildFile;
 			fileRef = 9E6F48F0045F3D4C27E053E8 /* WaterTotalSheet.swift */;
-		}
+		};
 		864CC6B373DE4CE17EBA697F = {
 			isa = PBXBuildFile;
 			fileRef = 7950F39DE35D98BBDD781B42 /* HealthRecordSheet.swift */;
-		}
+		};
 		CDD661C422FB0C724D20F3F7 = {
 			isa = PBXBuildFile;
 			fileRef = E79D2993DAE042AD8CD8392C /* AvatarPickerSheet.swift */;
-		}
+		};
 		10C43BCB5C57253042448273 = {
 			isa = PBXBuildFile;
 			fileRef = 99C07E09909EEC00F253E49B /* CheckCardView.swift */;
-		}
+		};
 		42A3E955DA5A3710219971F3 = {
 			isa = PBXBuildFile;
 			fileRef = D01C9DA2E53B5102F54F00B0 /* HealthCardView.swift */;
-		}
+		};
 		332812823143A49A79B0489C = {
 			isa = PBXBuildFile;
 			fileRef = AAB94715C4FFC738F79DA791 /* HomeHeaderView.swift */;
-		}
+		};
 		F1C695E22FBEB3DB1D4EE556 = {
 			isa = PBXBuildFile;
 			fileRef = 5664CA333CD2984C2477E5D9 /* HomeView.swift */;
-		}
+		};
 		0E4E1D377A6DF639E3982E27 = {
 			isa = PBXBuildFile;
 			fileRef = 3729291878D0A6EDA2CC8D21 /* OnboardingView.swift */;
-		}
+		};
 		77069007DA5291583FCD3EE1 = {
 			isa = PBXBuildFile;
 			fileRef = BBF4B8378A8E3CE24041D8B2 /* ReportCardView.swift */;
-		}
+		};
 		15357F9AA501F3F39983D692 = {
 			isa = PBXBuildFile;
 			fileRef = 41890E391EDFBF6494226970 /* ShoppingCardView.swift */;
-		}
+		};
 		AF1F94EC14543671957AC376 = {
 			isa = PBXBuildFile;
 			fileRef = 2C069807E0A73AB8F36AD1F2 /* AppSchema.swift */;
-		}
+		};
 		A1BE16E0C57A4B9E5A436A05 = {
 			isa = PBXBuildFile;
 			fileRef = 29A8B900065D6BD8A03FA497 /* CheckItem.swift */;
-		}
+		};
 		7D393115514DD53F73F78599 = {
 			isa = PBXBuildFile;
 			fileRef = 306700979C58BF6987521DD1 /* CheckPlanCatalog.swift */;
-		}
+		};
 		B8DC7C250F70E21878760758 = {
 			isa = PBXBuildFile;
 			fileRef = 98DB4141334DCB20C1411393 /* CheckPlanner.swift */;
-		}
+		};
 		F9887C2D63059DE7AAF6719A = {
 			isa = PBXBuildFile;
 			fileRef = 772DE781E8E547FA03BA876A /* CheckStatus.swift */;
-		}
+		};
 		F3D21E74260E62F3F20CC3EB = {
 			isa = PBXBuildFile;
 			fileRef = 7D7B9A9D806C3019D017E8A9 /* DailyCatalog.swift */;
-		}
+		};
 		9C9A8BBABE2CAA541F3A967F = {
 			isa = PBXBuildFile;
 			fileRef = 848FA52690830E6A5F7A3897 /* DailyModels.swift */;
-		}
+		};
 		E90812A3C9FA79C5A76C957C = {
 			isa = PBXBuildFile;
 			fileRef = EFFD88B7983DF97364E46DD5 /* DateInputResolver.swift */;
-		}
+		};
 		FD26372B80ABE5D0216A09A7 = {
 			isa = PBXBuildFile;
 			fileRef = C6275E4C7A317BC2135DF8B1 /* GreetingLibrary.swift */;
-		}
+		};
 		7A80852831BCFC8A2652340B = {
 			isa = PBXBuildFile;
 			fileRef = 06332D4729157C750180E392 /* HealthRecord.swift */;
-		}
+		};
 		46CDB219B6F630E2B2D7A3DA = {
 			isa = PBXBuildFile;
 			fileRef = 949132E4913637EE6A67C65F /* PregnancyCalculator.swift */;
-		}
+		};
 		98F244712A5BD164DBA96874 = {
 			isa = PBXBuildFile;
 			fileRef = 3911A92B06A7C103081FF2E7 /* Report.swift */;
-		}
+		};
 		CCBD89B642A371A61D57A9B6 = {
 			isa = PBXBuildFile;
 			fileRef = 987B19E836AEC1C7989624E6 /* ShoppingItem.swift */;
-		}
+		};
 		DAB265677D6038415BFF395B = {
 			isa = PBXBuildFile;
 			fileRef = CA5A31CEE8C28E1716C47EAF /* ShoppingMath.swift */;
-		}
+		};
 		6AB17598FF66254D3FC95F86 = {
 			isa = PBXBuildFile;
 			fileRef = DF0F3B79C40C6138B8517E85 /* UserProfile.swift */;
-		}
+		};
 		E8AA5EAF159D1CC998821C7D = {
 			isa = PBXBuildFile;
 			fileRef = CB263D7AAB1E9B85596B4172 /* WaterMath.swift */;
-		}
+		};
 		F106B0D5832D2BDC10FBEEA0 = {
 			isa = PBXBuildFile;
 			fileRef = 4FA4B70481EBBD16D9E3D91B /* ReportArchiveView.swift */;
-		}
+		};
 		FBD815E3CEAD5FE822E595ED = {
 			isa = PBXBuildFile;
 			fileRef = 137A9747AC49680058761750 /* ReportEditSheet.swift */;
-		}
+		};
 		01A467480EE3D1AF3C97AFF4 = {
 			isa = PBXBuildFile;
 			fileRef = 4708CCFE8E443C198144BE6A /* ReportFullscreenView.swift */;
-		}
+		};
 		C1C327EE9549697DD5029613 = {
 			isa = PBXBuildFile;
 			fileRef = 5D3E65C4E18DF084C5065B22 /* ReportImportSheet.swift */;
-		}
+		};
 		5D002D9A066548197DB31096 = {
 			isa = PBXBuildFile;
 			fileRef = 54ECABBD998D1F53C6A1EAE8 /* ReportService.swift */;
-		}
+		};
 		FE625D3C108F12630DF7450F = {
 			isa = PBXBuildFile;
 			fileRef = 2AC87345C2136572C86CA453 /* ReportStore.swift */;
-		}
+		};
 		618AB6F4662A82B838E83008 = {
 			isa = PBXBuildFile;
 			fileRef = 6488FA0711A0169DCB831782 /* EmergencyInfoView.swift */;
-		}
+		};
 		B3872AAED1FBBFEF330BEEB9 = {
 			isa = PBXBuildFile;
 			fileRef = EF8D385CA72A1BE1463E0BBC /* ExportPDFView.swift */;
-		}
+		};
 		7AD2C5D8C42D34BF27928355 = {
 			isa = PBXBuildFile;
 			fileRef = 1982DD12A43BB1D84046E12E /* NotificationSettingsView.swift */;
-		}
+		};
 		03BA91EA559C7991DB3FCB2F = {
 			isa = PBXBuildFile;
 			fileRef = 85EFAA145B2B106EC628A214 /* SettingRows.swift */;
-		}
+		};
 		E8D085102AD9ED8F941162CB = {
 			isa = PBXBuildFile;
 			fileRef = C25AC153ACF6C3F1A1587D38 /* SettingsView.swift */;
-		}
+		};
 		346272C7A847E161FBBC83AF = {
 			isa = PBXBuildFile;
 			fileRef = 5EA1C542A3137DDE7D40007F /* StatisticsView.swift */;
-		}
+		};
 		98228B339E7B55229FB1F8BD = {
 			isa = PBXBuildFile;
 			fileRef = 76D4A2C9BB21F75E81FB0FB1 /* ShoppingCategoryDetailView.swift */;
-		}
+		};
 		5957D625299C2C0033D21000 = {
 			isa = PBXBuildFile;
 			fileRef = FF0F4ED247EFC44101205E33 /* ShoppingItemEditor.swift */;
-		}
+		};
 		072CA220A1D96A1099D297C1 = {
 			isa = PBXBuildFile;
 			fileRef = 2A9D72AD6C0E8D90E3A565D9 /* PregnancyWidget.swift */;
-		}
+		};
 		A041A8C32C42172D38E04840 = {
 			isa = PBXBuildFile;
 			fileRef = F738F82EB9D7DD16539C108F /* PregnancyWidgetBundle.swift */;
-		}
+		};
 		8ACE4357DE245D065699D763 = {
 			isa = PBXBuildFile;
 			fileRef = 4BE31C921DAF72054B74C7D9 /* Strings.swift */;
-		}
+		};
 		62D964A51464C466B6881D32 = {
 			isa = PBXBuildFile;
 			fileRef = 0FB59E62F25F7FE68C6B0DAB /* PregnancyColorScale.swift */;
-		}
+		};
 		BA4B8F1DA26FB6EDA3BC4561 = {
 			isa = PBXBuildFile;
 			fileRef = B9DC1D83FE39FA4716288B71 /* WidgetSnapshot.swift */;
-		}
+		};
 		0DD6B46121704FCC51E6FF51 = {
 			isa = PBXBuildFile;
 			fileRef = 7FC8FA258A5A6D04B0BBAC76 /* CheckStatusTests.swift */;
-		}
+		};
 		CDF82B3971A7C4D6B8A4816C = {
 			isa = PBXBuildFile;
 			fileRef = 05CC8249FA82DD7A0A3D7B6E /* DailyAndShoppingTests.swift */;
-		}
+		};
 		37F6A7D313CC4590FF8EB9F7 = {
 			isa = PBXBuildFile;
 			fileRef = 286FA26C0A59B553F273B7F9 /* DateInputResolverTests.swift */;
-		}
+		};
 		3CD470C4218B9AAA43F36568 = {
 			isa = PBXBuildFile;
 			fileRef = 7EF7DF667BFB206534F39148 /* GreetingLibraryTests.swift */;
-		}
+		};
 		A2B557A7A817B8129856C749 = {
 			isa = PBXBuildFile;
 			fileRef = 86D370497BFBE6A88D2FFC3F /* PregnancyCalculatorTests.swift */;
-		}
+		};
 		24B3DAABB8FE0EA563AE4A42 = {
 			isa = PBXBuildFile;
 			fileRef = 72EC89F6A5E24B0E37084BE1 /* TestSupport.swift */;
-		}
+		};
 		802B22994751499FFFF37A18 = {
 			isa = PBXBuildFile;
 			fileRef = C581ED4415FE41AA8BEAD1C1 /* Assets.xcassets */;
-		}
+		};
 		627A2934B7D1B348B993B851 = {
 			isa = PBXBuildFile;
 			fileRef = 322BC2B45F9D67FFF87EE780 /* PregnancyDeskWidget.appex */;
@@ -318,7 +318,7 @@
 					RemoveHeadersOnCopy,
 				);
 			};
-		}
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -328,14 +328,14 @@
 			proxyType = 1;
 			remoteGlobalIDString = F636C67C8D6CB6F769A3114D;
 			remoteInfo = PregnancyDeskWidget;
-		}
+		};
 		4CA2690D4CBC690E165B22E6 = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5F6C9368EDA9ECD3327F7DD5 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 758F04994133B2F94A906C9D;
 			remoteInfo = PregnancyDesk;
-		}
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -349,7 +349,7 @@
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -358,484 +358,484 @@
 			lastKnownFileType = sourcecode.swift;
 			path = AppLockGate.swift;
 			sourceTree = "<group>";
-		}
+		};
 		4FF6DB96961A7A08B17304DF = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyDeskApp.swift;
 			sourceTree = "<group>";
-		}
+		};
 		5A43483145169E7FCD614A3B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = RootView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		40ACB081D18299093954BB9D = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckDetailView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		C46B2761290841E4B44F830A = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckListView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		0FB59E62F25F7FE68C6B0DAB = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyColorScale.swift;
 			sourceTree = "<group>";
-		}
+		};
 		B9DC1D83FE39FA4716288B71 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = WidgetSnapshot.swift;
 			sourceTree = "<group>";
-		}
+		};
 		B3C23E1A668420A1E0B260B4 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CameraPicker.swift;
 			sourceTree = "<group>";
-		}
+		};
 		1BADD981729B6CE828038846 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DateFieldRow.swift;
 			sourceTree = "<group>";
-		}
+		};
 		45C123125473B47F59CD1357 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DateUtils.swift;
 			sourceTree = "<group>";
-		}
+		};
 		EB127F30CFC4534027B5F76B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DesignToken.swift;
 			sourceTree = "<group>";
-		}
+		};
 		1E93E0F3132FFC07EA60D24E = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Haptics.swift;
 			sourceTree = "<group>";
-		}
+		};
 		E9967EEBB5F8AAFF46CBFA18 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ImageLoader.swift;
 			sourceTree = "<group>";
-		}
+		};
 		26877391D4F2C14C31B7384F = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = NotificationScheduler.swift;
 			sourceTree = "<group>";
-		}
+		};
 		AD220F8551DF32518694BB31 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PDFExporter.swift;
 			sourceTree = "<group>";
-		}
+		};
 		48BFDD4C4D7157DDA1B72BFE = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PermissionManager.swift;
 			sourceTree = "<group>";
-		}
+		};
 		66A544167AF8BE013017A9CF = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShareSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		4BE31C921DAF72054B74C7D9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Strings.swift;
 			sourceTree = "<group>";
-		}
+		};
 		BA529A838D34D7BBE02A9078 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ToastQueue.swift;
 			sourceTree = "<group>";
-		}
+		};
 		D08C7FE4CCBA4F878D269DD2 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ViewComponents.swift;
 			sourceTree = "<group>";
-		}
+		};
 		8B5BF26B503FEDC4B7928C21 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = WidgetSnapshotWriter.swift;
 			sourceTree = "<group>";
-		}
+		};
 		E231C38658A625117F68794B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyCardView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		F336E8D632CFBD388F9261B9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyManageView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		76B2C200417B0AAFA22AB088 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyService.swift;
 			sourceTree = "<group>";
-		}
+		};
 		9E6F48F0045F3D4C27E053E8 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = WaterTotalSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		7950F39DE35D98BBDD781B42 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = HealthRecordSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		E79D2993DAE042AD8CD8392C = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = AvatarPickerSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		99C07E09909EEC00F253E49B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckCardView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		D01C9DA2E53B5102F54F00B0 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = HealthCardView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		AAB94715C4FFC738F79DA791 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = HomeHeaderView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		5664CA333CD2984C2477E5D9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = HomeView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		3729291878D0A6EDA2CC8D21 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = OnboardingView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		BBF4B8378A8E3CE24041D8B2 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportCardView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		41890E391EDFBF6494226970 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShoppingCardView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		2C069807E0A73AB8F36AD1F2 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = AppSchema.swift;
 			sourceTree = "<group>";
-		}
+		};
 		29A8B900065D6BD8A03FA497 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckItem.swift;
 			sourceTree = "<group>";
-		}
+		};
 		306700979C58BF6987521DD1 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckPlanCatalog.swift;
 			sourceTree = "<group>";
-		}
+		};
 		98DB4141334DCB20C1411393 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckPlanner.swift;
 			sourceTree = "<group>";
-		}
+		};
 		772DE781E8E547FA03BA876A = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckStatus.swift;
 			sourceTree = "<group>";
-		}
+		};
 		7D7B9A9D806C3019D017E8A9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyCatalog.swift;
 			sourceTree = "<group>";
-		}
+		};
 		848FA52690830E6A5F7A3897 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyModels.swift;
 			sourceTree = "<group>";
-		}
+		};
 		EFFD88B7983DF97364E46DD5 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DateInputResolver.swift;
 			sourceTree = "<group>";
-		}
+		};
 		C6275E4C7A317BC2135DF8B1 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = GreetingLibrary.swift;
 			sourceTree = "<group>";
-		}
+		};
 		06332D4729157C750180E392 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = HealthRecord.swift;
 			sourceTree = "<group>";
-		}
+		};
 		949132E4913637EE6A67C65F = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyCalculator.swift;
 			sourceTree = "<group>";
-		}
+		};
 		3911A92B06A7C103081FF2E7 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Report.swift;
 			sourceTree = "<group>";
-		}
+		};
 		987B19E836AEC1C7989624E6 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShoppingItem.swift;
 			sourceTree = "<group>";
-		}
+		};
 		CA5A31CEE8C28E1716C47EAF = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShoppingMath.swift;
 			sourceTree = "<group>";
-		}
+		};
 		DF0F3B79C40C6138B8517E85 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = UserProfile.swift;
 			sourceTree = "<group>";
-		}
+		};
 		CB263D7AAB1E9B85596B4172 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = WaterMath.swift;
 			sourceTree = "<group>";
-		}
+		};
 		4FA4B70481EBBD16D9E3D91B = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportArchiveView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		137A9747AC49680058761750 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportEditSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		4708CCFE8E443C198144BE6A = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportFullscreenView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		5D3E65C4E18DF084C5065B22 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportImportSheet.swift;
 			sourceTree = "<group>";
-		}
+		};
 		54ECABBD998D1F53C6A1EAE8 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportService.swift;
 			sourceTree = "<group>";
-		}
+		};
 		2AC87345C2136572C86CA453 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ReportStore.swift;
 			sourceTree = "<group>";
-		}
+		};
 		C581ED4415FE41AA8BEAD1C1 = {
 			isa = PBXFileReference;
 			lastKnownFileType = folder.assetcatalog;
 			path = Assets.xcassets;
 			sourceTree = "<group>";
-		}
+		};
 		6488FA0711A0169DCB831782 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = EmergencyInfoView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		EF8D385CA72A1BE1463E0BBC = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ExportPDFView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		1982DD12A43BB1D84046E12E = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = NotificationSettingsView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		85EFAA145B2B106EC628A214 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = SettingRows.swift;
 			sourceTree = "<group>";
-		}
+		};
 		C25AC153ACF6C3F1A1587D38 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = SettingsView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		5EA1C542A3137DDE7D40007F = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = StatisticsView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		76D4A2C9BB21F75E81FB0FB1 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShoppingCategoryDetailView.swift;
 			sourceTree = "<group>";
-		}
+		};
 		FF0F4ED247EFC44101205E33 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ShoppingItemEditor.swift;
 			sourceTree = "<group>";
-		}
+		};
 		C5ADB4832CEADE60999D72E2 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
 			path = Info.plist;
 			sourceTree = "<group>";
-		}
+		};
 		232ACC5A9DEDB49943CAC305 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
 			path = PregnancyDesk.entitlements;
 			sourceTree = "<group>";
-		}
+		};
 		BAD4896786370AE9DD36D0F0 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
 			path = Info.plist;
 			sourceTree = "<group>";
-		}
+		};
 		95B6AE40F06CFD32A081CEB8 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
 			path = PregnancyDeskWidget.entitlements;
 			sourceTree = "<group>";
-		}
+		};
 		2A9D72AD6C0E8D90E3A565D9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyWidget.swift;
 			sourceTree = "<group>";
-		}
+		};
 		F738F82EB9D7DD16539C108F = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyWidgetBundle.swift;
 			sourceTree = "<group>";
-		}
+		};
 		7FC8FA258A5A6D04B0BBAC76 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckStatusTests.swift;
 			sourceTree = "<group>";
-		}
+		};
 		05CC8249FA82DD7A0A3D7B6E = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DailyAndShoppingTests.swift;
 			sourceTree = "<group>";
-		}
+		};
 		286FA26C0A59B553F273B7F9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = DateInputResolverTests.swift;
 			sourceTree = "<group>";
-		}
+		};
 		7EF7DF667BFB206534F39148 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = GreetingLibraryTests.swift;
 			sourceTree = "<group>";
-		}
+		};
 		86D370497BFBE6A88D2FFC3F = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = PregnancyCalculatorTests.swift;
 			sourceTree = "<group>";
-		}
+		};
 		72EC89F6A5E24B0E37084BE1 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = TestSupport.swift;
 			sourceTree = "<group>";
-		}
+		};
 		48DBB18D78529046F9EE3436 = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.application;
 			includeInIndex = 0;
 			path = PregnancyDesk.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
-		}
+		};
 		322BC2B45F9D67FFF87EE780 = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.app-extension;
 			includeInIndex = 0;
 			path = PregnancyDeskWidget.appex;
 			sourceTree = BUILT_PRODUCTS_DIR;
-		}
+		};
 		5DD63099E6B2F863BC7B305C = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
 			includeInIndex = 0;
 			path = PregnancyDeskTests.xctest;
 			sourceTree = BUILT_PRODUCTS_DIR;
-		}
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -845,21 +845,21 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		87540D47036ABD4A38BD62F1 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		DDB87C2DFEE79CC97EE27235 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -872,7 +872,7 @@
 			);
 			path = App;
 			sourceTree = "<group>";
-		}
+		};
 		1F0EAFED853630CC11F65978 = {
 			isa = PBXGroup;
 			children = (
@@ -881,7 +881,7 @@
 			);
 			path = Check;
 			sourceTree = "<group>";
-		}
+		};
 		E4004E89C770B90F015957E0 = {
 			isa = PBXGroup;
 			children = (
@@ -890,7 +890,7 @@
 			);
 			path = WidgetShared;
 			sourceTree = "<group>";
-		}
+		};
 		A5AEA0A7DF5A70DAB1A1FECE = {
 			isa = PBXGroup;
 			children = (
@@ -912,7 +912,7 @@
 			);
 			path = Common;
 			sourceTree = "<group>";
-		}
+		};
 		B6097F1473CA9D901D00FA90 = {
 			isa = PBXGroup;
 			children = (
@@ -923,7 +923,7 @@
 			);
 			path = Daily;
 			sourceTree = "<group>";
-		}
+		};
 		CF66D258ACFA17CC51973E0A = {
 			isa = PBXGroup;
 			children = (
@@ -931,7 +931,7 @@
 			);
 			path = Health;
 			sourceTree = "<group>";
-		}
+		};
 		207B030EAD0461C86085F2FA = {
 			isa = PBXGroup;
 			children = (
@@ -946,7 +946,7 @@
 			);
 			path = Home;
 			sourceTree = "<group>";
-		}
+		};
 		8BE8F014F264F5D65CF2133B = {
 			isa = PBXGroup;
 			children = (
@@ -969,7 +969,7 @@
 			);
 			path = Models;
 			sourceTree = "<group>";
-		}
+		};
 		758A11EC1658DE80C4FBAEF5 = {
 			isa = PBXGroup;
 			children = (
@@ -982,7 +982,7 @@
 			);
 			path = Report;
 			sourceTree = "<group>";
-		}
+		};
 		FDFD9262724B672269BADC0F = {
 			isa = PBXGroup;
 			children = (
@@ -990,7 +990,7 @@
 			);
 			path = Resources;
 			sourceTree = "<group>";
-		}
+		};
 		5200C8CD2735C4385C6EA101 = {
 			isa = PBXGroup;
 			children = (
@@ -1003,7 +1003,7 @@
 			);
 			path = Settings;
 			sourceTree = "<group>";
-		}
+		};
 		9BA5D9ED0A7DF16683DD8C7E = {
 			isa = PBXGroup;
 			children = (
@@ -1012,7 +1012,7 @@
 			);
 			path = Shopping;
 			sourceTree = "<group>";
-		}
+		};
 		28DAD7CB77AA3F32CA5FDF7C = {
 			isa = PBXGroup;
 			children = (
@@ -1021,7 +1021,7 @@
 			);
 			path = Supporting;
 			sourceTree = "<group>";
-		}
+		};
 		2A511492F57F6D326C689F02 = {
 			isa = PBXGroup;
 			children = (
@@ -1040,7 +1040,7 @@
 			);
 			path = PregnancyDesk;
 			sourceTree = "<group>";
-		}
+		};
 		10EEBE1240030A9DA27C08DE = {
 			isa = PBXGroup;
 			children = (
@@ -1051,7 +1051,7 @@
 			);
 			path = PregnancyDeskWidget;
 			sourceTree = "<group>";
-		}
+		};
 		D34FF646332E45DF7E2AE3D7 = {
 			isa = PBXGroup;
 			children = (
@@ -1064,7 +1064,7 @@
 			);
 			path = PregnancyDeskTests;
 			sourceTree = "<group>";
-		}
+		};
 		236AEBBEFFAB8083DC07C828 = {
 			isa = PBXGroup;
 			children = (
@@ -1074,7 +1074,7 @@
 			);
 			name = Products;
 			sourceTree = "<group>";
-		}
+		};
 		6A3E71502C1DDA9567A95CFF = {
 			isa = PBXGroup;
 			children = (
@@ -1084,7 +1084,7 @@
 				236AEBBEFFAB8083DC07C828,
 			);
 			sourceTree = "<group>";
-		}
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1106,7 +1106,7 @@
 			productName = PregnancyDesk;
 			productReference = 48DBB18D78529046F9EE3436 /* PregnancyDesk */;
 			productType = "com.apple.product-type.application";
-		}
+		};
 		F636C67C8D6CB6F769A3114D = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B419D295280501724DA281FB;
@@ -1123,7 +1123,7 @@
 			productName = PregnancyDeskWidget;
 			productReference = 322BC2B45F9D67FFF87EE780 /* PregnancyDeskWidget */;
 			productType = "com.apple.product-type.app-extension";
-		}
+		};
 		A26218F29267F16A23525D70 = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9585984BE6402E5C52B2BDBB;
@@ -1141,7 +1141,7 @@
 			productName = PregnancyDeskTests;
 			productReference = 5DD63099E6B2F863BC7B305C /* PregnancyDeskTests */;
 			productType = "com.apple.product-type.bundle.unit-test";
-		}
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1182,7 +1182,7 @@
 				F636C67C8D6CB6F769A3114D,
 				A26218F29267F16A23525D70,
 			);
-		}
+		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -1193,21 +1193,21 @@
 				802B22994751499FFFF37A18,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		0EA3232F853332B5DEB52225 = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		3084F725E5141450D13A4A6B = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1281,7 +1281,7 @@
 				5957D625299C2C0033D21000,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		1EFDA843BAA4FB760B68E2E2 = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1293,7 +1293,7 @@
 				BA4B8F1DA26FB6EDA3BC4561,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 		FDFE2FDE0EAB7621EB8F58CF = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1306,7 +1306,7 @@
 				24B3DAABB8FE0EA563AE4A42,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-		}
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1314,12 +1314,12 @@
 			isa = PBXTargetDependency;
 			target = F636C67C8D6CB6F769A3114D /* PregnancyDeskWidget */;
 			targetProxy = F288DE324C6ED33460741E1C /* PBXContainerItemProxy */;
-		}
+		};
 		74D4C8A11607BFB9C05E42D2 = {
 			isa = PBXTargetDependency;
 			target = 758F04994133B2F94A906C9D /* PregnancyDesk */;
 			targetProxy = 4CA2690D4CBC690E165B22E6 /* PBXContainerItemProxy */;
-		}
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -1349,7 +1349,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
-		}
+		};
 		C3A0474AFD63E6CA4E8F616C = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1376,7 +1376,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
-		}
+		};
 		3E8B2900427E945FE5483A43 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1401,7 +1401,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
-		}
+		};
 		99296492CFE6CBEFB6C504EC = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1426,7 +1426,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
-		}
+		};
 		32FC8A3BAE99F093E8859A0F = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1444,7 +1444,7 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PregnancyDesk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PregnancyDesk";
 			};
 			name = Debug;
-		}
+		};
 		A599AE9017A4E7A701A6F853 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1462,7 +1462,7 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PregnancyDesk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PregnancyDesk";
 			};
 			name = Release;
-		}
+		};
 		2093D4A11DEF2DE497FC977B = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1490,7 +1490,7 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
-		}
+		};
 		9A3E1A6CF80BA8794501196E = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1513,7 +1513,7 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
-		}
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1525,7 +1525,7 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
-		}
+		};
 		B419D295280501724DA281FB = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1534,7 +1534,7 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
-		}
+		};
 		9585984BE6402E5C52B2BDBB = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1543,7 +1543,7 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
-		}
+		};
 		DDCCE4785EDE16258BFD075C = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1552,7 +1552,7 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
-		}
+		};
 /* End XCConfigurationList section */
 
 	};
