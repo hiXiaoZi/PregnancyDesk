@@ -210,11 +210,13 @@ extension View {
 // MARK: - 流式布局
 
 /// 标签换行布局，用于症状、补剂、打卡项目等不定数量的芯片。
-struct FlowLayout: Layout {
+// 注意：本工程的设计令牌里有一个名为 Layout 的命名空间（间距常量），
+// 会遮蔽 SwiftUI.Layout 协议，因此这里必须用 SwiftUI.Layout 与 LayoutSubviews 全名限定。
+struct FlowLayout: SwiftUI.Layout {
     var spacing: CGFloat = 8
     var lineSpacing: CGFloat = 8
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout Void) -> CGSize {
         let maxWidth = proposal.width ?? .infinity
         var rowWidth: CGFloat = 0
         var rowHeight: CGFloat = 0
@@ -240,7 +242,7 @@ struct FlowLayout: Layout {
         return CGSize(width: width, height: totalHeight)
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout Void) {
         var x = bounds.minX
         var y = bounds.minY
         var rowHeight: CGFloat = 0
