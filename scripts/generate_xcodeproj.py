@@ -36,6 +36,9 @@ BUILD_VERSION = "1"
 
 SOURCE_EXTS = {".swift", ".plist", ".entitlements"}
 
+# 资源目录（图标与强调色），作为 folder reference 进入 Resources 阶段。
+ASSET_CATALOG = ROOT / "PregnancyDesk" / "Resources" / "Assets.xcassets"
+
 # Widget 与 App 共享的源码（App Group 快照结构、色阶、文案）。
 SHARED_FILES = [
     ROOT / "PregnancyDesk/Common/Strings.swift",
@@ -89,6 +92,8 @@ class ProjectWriter:
             file_type = "text.plist.xml"
         elif path.suffix == ".entitlements":
             file_type = "text.plist.entitlements"
+        elif path.suffix == ".xcassets":
+            file_type = "folder.assetcatalog"
         else:
             file_type = "text"
 
@@ -117,6 +122,12 @@ class ProjectWriter:
 
     # ---------- 组树 ----------
 
+    def has_content(self, directory: Path) -> bool:
+        """目录下是否有需要进入工程的条目（源码/配置，或资源目录）。"""
+        if collect_files(directory):
+            return True
+        return any(child.suffix == ".xcassets" for child in directory.iterdir())
+
     def make_group(self, directory: Path, name: str) -> str:
         group_id = oid("group", str(directory.relative_to(ROOT)) if directory != ROOT else "root")
         children: list[str] = []
@@ -125,7 +136,9 @@ class ProjectWriter:
             if entry.name.startswith("."):
                 continue
             if entry.is_dir():
-                if collect_files(entry):
+                if entry.suffix == ".xcassets":
+                    children.append(self.file_ref(entry))
+                elif self.has_content(entry):
                     children.append(self.make_group(entry, entry.name))
             elif entry.suffix in SOURCE_EXTS:
                 children.append(self.file_ref(entry))
@@ -227,7 +240,12 @@ class ProjectWriter:
         app_resources = oid("phase", APP_NAME, "resources")
         widget_resources = oid("phase", WIDGET_NAME, "resources")
         tests_resources = oid("phase", TESTS_NAME, "resources")
-        for phase_id in (app_resources, widget_resources, tests_resources):
+
+        app_resource_files: list[str] = []
+        if ASSET_CATALOG.exists():
+            app_resource_files.append(self.build_file(APP_NAME, ASSET_CATALOG, phase="Resources"))
+        self.add_phase("PBXResourcesBuildPhase", app_resources, "Resources", app_resource_files)
+        for phase_id in (widget_resources, tests_resources):
             self.add_empty_phase("PBXResourcesBuildPhase", phase_id, None)
 
         # App 嵌入 Widget 扩展
@@ -573,6 +591,8 @@ class ProjectWriter:
 
     def app_settings(self) -> dict[str, dict[str, str]]:
         base = {
+            "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+            "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
             "CODE_SIGN_ENTITLEMENTS": f"{APP_NAME}/Supporting/{APP_NAME}.entitlements",
             "CODE_SIGN_STYLE": "Automatic",
             "CURRENT_PROJECT_VERSION": BUILD_VERSION,

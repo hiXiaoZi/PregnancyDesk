@@ -306,6 +306,10 @@
 			isa = PBXBuildFile;
 			fileRef = 72EC89F6A5E24B0E37084BE1 /* TestSupport.swift */;
 		}
+		802B22994751499FFFF37A18 = {
+			isa = PBXBuildFile;
+			fileRef = C581ED4415FE41AA8BEAD1C1 /* Assets.xcassets */;
+		}
 		627A2934B7D1B348B993B851 = {
 			isa = PBXBuildFile;
 			fileRef = 322BC2B45F9D67FFF87EE780 /* PregnancyDeskWidget.appex */;
@@ -685,6 +689,12 @@
 			path = ReportStore.swift;
 			sourceTree = "<group>";
 		}
+		C581ED4415FE41AA8BEAD1C1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		}
 		6488FA0711A0169DCB831782 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -973,6 +983,14 @@
 			path = Report;
 			sourceTree = "<group>";
 		}
+		FDFD9262724B672269BADC0F = {
+			isa = PBXGroup;
+			children = (
+				C581ED4415FE41AA8BEAD1C1,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		}
 		5200C8CD2735C4385C6EA101 = {
 			isa = PBXGroup;
 			children = (
@@ -1015,6 +1033,7 @@
 				207B030EAD0461C86085F2FA,
 				8BE8F014F264F5D65CF2133B,
 				758A11EC1658DE80C4FBAEF5,
+				FDFD9262724B672269BADC0F,
 				5200C8CD2735C4385C6EA101,
 				9BA5D9ED0A7DF16683DD8C7E,
 				28DAD7CB77AA3F32CA5FDF7C,
@@ -1171,6 +1190,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				802B22994751499FFFF37A18,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}
@@ -1306,6 +1326,8 @@
 		129E8740A2451E1860052C73 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = PregnancyDesk/Supporting/PregnancyDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1331,6 +1353,8 @@
 		C3A0474AFD63E6CA4E8F616C = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = PregnancyDesk/Supporting/PregnancyDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
