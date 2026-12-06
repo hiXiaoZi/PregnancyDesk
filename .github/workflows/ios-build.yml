@@ -1,0 +1,135 @@
+name: iOS Build & Test
+
+# 用途：在没有 Mac 的环境下，用 GitHub 提供的 macOS 运行器完成
+#   静态校验 → 编译（模拟器）→ 启动截图 → 单元测试 → 上传产物。
+# 产物为未签名的模拟器版 .app，仅在 macOS 模拟器中运行；
+# 装到真机需要 Apple 开发者签名，见 README 第 10 节。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 构建 / 截图 / 单元测试
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      APP_NAME: PregnancyDesk
+      BUNDLE_ID: com.example.pregnancydesk
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 环境信息
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: 生成资源与工程并静态校验
+        run: |
+          python3 scripts/make_appicon.py
+          python3 scripts/generate_xcodeproj.py
+          python3 scripts/validate_project.py
+
+      - name: 选择最新 iOS 运行器下的 iPhone 模拟器
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+
+          data = json.load(sys.stdin)["devices"]
+          best, best_key = None, None
+          for runtime, devices in data.items():
+              if "iOS" not in runtime:
+                  continue
+              version = runtime.rsplit("iOS-", 1)[-1]
+              try:
+                  key = tuple(int(part) for part in version.split("-")[:2])
+              except ValueError:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and device["name"].startswith("iPhone"):
+                      if best_key is None or key > best_key:
+                          best, best_key = device["udid"], key
+          print(best or "")
+          ')
+          if [ -z "$UDID" ]; then
+            echo "未找到可用的 iPhone 模拟器"
+            exit 1
+          fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID" || true
+
+      - name: 构建模拟器版本
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project "$APP_NAME.xcodeproj" \
+            -scheme "$APP_NAME" \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild-build.log
+
+      - name: 安装启动并截图
+        run: |
+          set -euo pipefail
+          APP="build/Build/Products/Debug-iphonesimulator/$APP_NAME.app"
+          UDID="${{ steps.sim.outputs.udid }}"
+          mkdir -p screenshots
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          sleep 8
+          xcrun simctl io "$UDID" screenshot screenshots/01-onboarding.png
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "PregnancyDesk"' \
+            > screenshots/app-log.txt || true
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "screenshots/$APP_NAME-simulator.zip"
+
+      - name: 单元测试
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project "$APP_NAME.xcodeproj" \
+            -scheme "$APP_NAME" \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild-test.log
+
+      - name: 写入任务摘要
+        if: always()
+        run: |
+          {
+            echo "### iOS 构建结果"
+            echo ""
+            echo "- 模拟器 UDID：\`${{ steps.sim.outputs.udid }}\`"
+            echo "- 产物：\`$APP_NAME-simulator.zip\`（未签名模拟器版）"
+            echo "- 截图：\`screenshots/01-onboarding.png\`"
+            echo "- 测试结果：\`TestResults.xcresult\`"
+            echo ""
+            echo "产物在本次运行的 Artifacts 区域下载。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-${{ github.run_number }}
+          path: |
+            screenshots/**
+            build/TestResults.xcresult
+            xcodebuild-*.log
+          if-no-files-found: warn
+          retention-days: 14

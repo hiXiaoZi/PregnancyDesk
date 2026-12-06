@@ -30,6 +30,8 @@ open PregnancyDesk.xcodeproj
 
 选择任意 iPhone 模拟器（iOS 17+）→ Run。
 
+**没有 Mac？** 见第 10 节，用 GitHub Actions 在云端完成编译、截图与单元测试。
+
 首屏会强制填写末次月经或预产期，填完才进入首页。
 
 ### 方式二：用 XcodeGen 重新生成工程
@@ -87,6 +89,7 @@ PregnancyDesk/
 ├── PregnancyDeskWidget/              # Widget Extension target
 ├── PregnancyDeskTests/               # 单元测试 target
 ├── Config/project.yml                # XcodeGen 规格
+├── .github/workflows/ios-build.yml    # 无 Mac 时的云端构建流水线
 ├── scripts/
 │   ├── generate_xcodeproj.py         # 生成 project.pbxproj
 │   ├── make_appicon.py               # 生成 Assets.xcassets 与图标 PNG
@@ -164,3 +167,55 @@ python scripts/validate_project.py      # 结构 + 源码静态校验
 `validate_project.py` 检查项：pbxproj 括号与对象引用、每个 Swift 文件的 target 归属、非源码文件未混入 Sources、括号配平、`Strings.X.Y` 引用可解析、顶层类型不重复、无网络 API、**使用某框架 API 必 import 对应模块**、**资源目录与图标尺寸/透明度合规且挂在 Resources 阶段**。
 
 图标由 `scripts/make_appicon.py` 纯 Python 生成（不依赖 Pillow），输出 1024×1024、颜色类型 2（RGB，无 alpha）的 PNG，符合 App Store 对图标的要求。
+
+## 10. 没有 Mac 时如何构建
+
+**先说限制**：`.ipa` / `.app` 必须由 macOS 上的 Xcode 工具链产出，并且装到真机需要 Apple 签名。Windows 上无法生成安装包，只能改代码。以下三条路径都不需要你拥有 Mac。
+
+### 路径 A：GitHub Actions（推荐，免费）
+
+仓库已内置 `.github/workflows/ios-build.yml`，推送后在 GitHub 提供的 macOS 运行器上自动执行：静态校验 → 编译 → 启动模拟器截图 → 单元测试 → 上传产物。
+
+```bash
+cd PregnancyDesk
+git remote add origin https://github.com/<你的账号>/<仓库名>.git
+git branch -M main
+git push -u origin main
+```
+
+推送完成后，仓库页 → **Actions** → 左侧 `iOS Build & Test` → 选一次运行 → 在页面底部 **Artifacts** 下载 `ios-build-<编号>`，内含：
+
+| 产物 | 说明 |
+| --- | --- |
+| `screenshots/01-onboarding.png` | App 真实运行的界面截图，用来核对视觉 |
+| `screenshots/PregnancyDesk-simulator.zip` | 未签名的模拟器版 `.app` |
+| `build/TestResults.xcresult` | 单元测试结果（可在 Xcode 中打开查看每条用例） |
+| `xcodebuild-build.log` / `xcodebuild-test.log` | 编译与测试完整日志，出错时把关键行发我 |
+
+也可以在 Actions 页面点 **Run workflow** 手动触发。
+
+### 路径 B：Codemagic（也能直接出 ipa）
+
+到 codemagic.io 用 GitHub 账号登录，添加该仓库，选 `iOS` 工作流，构建命令填：
+
+```bash
+python3 scripts/make_appicon.py && python3 scripts/generate_xcodeproj.py
+xcodebuild -project PregnancyDesk.xcodeproj -scheme PregnancyDesk \
+  -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive
+```
+
+它提供免费额度，并可在网页上上传签名证书与描述文件，直接产出可安装的 `.ipa`。
+
+### 路径 C：按小时租一台云 Mac
+
+MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面进去就是完整 Xcode，可直接用 Xcode 打开 `PregnancyDesk.xcodeproj` 运行与调试，也可以连真机。
+
+### 装到真机需要什么
+
+| 目标 | 前置条件 |
+| --- | --- |
+| 只在模拟器里看 | 上述任一方式产出的模拟器版 `.app` 即可（需一台 macOS 上的模拟器） |
+| 装到自己的 iPhone | Apple ID（免费）在 Xcode 登录并选 Team，签名 7 天到期后需重签；或加入付费开发者计划（$99/年），可长期使用并走 TestFlight |
+| 上架 App Store | 付费开发者账号 + 审核 |
+
+免费签名与证书配置属于账号侧操作，需要你本人登录 Apple 账号，这一步无法由代码完成。
