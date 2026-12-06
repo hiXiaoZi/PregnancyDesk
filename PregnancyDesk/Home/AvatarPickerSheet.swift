@@ -45,7 +45,7 @@ enum AvatarStore {
 struct AvatarPickerSheet: View {
 
     let profile: UserProfile
-    let onSaved: () -> Void
+    var onSaved: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context

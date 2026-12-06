@@ -9,7 +9,6 @@
 
 import SwiftData
 import SwiftUI
-import WidgetKit
 
 struct SettingsView: View {
 
@@ -89,7 +88,6 @@ struct SettingsView: View {
             ) { value in
                 profile.waterGoal = value
                 try? context.save()
-                WidgetSnapshotWriter.refresh(context: context, today: today)
             }
 
             RowDivider()
@@ -246,7 +244,6 @@ struct SettingsView: View {
             eddValue = resolved.edd
 
             AppDataSeeder.reschedule(context: context, profile: profile)
-            WidgetSnapshotWriter.refresh(context: context, today: today)
 
             if resolved.didConflict {
                 toastMessage = Strings.Gestation.conflictResolved
@@ -260,7 +257,7 @@ struct SettingsView: View {
         }
     }
 
-    /// 清除全部数据：先校验输入，再删库、删文件、清共享快照。
+    /// 清除全部数据：先校验输入，再删库、删文件。
     private func clearAllData() {
         let keyword = clearInput.trimmingCharacters(in: .whitespacesAndNewlines)
         guard keyword == Strings.Settings.clearConfirmKeyword else {
@@ -280,9 +277,7 @@ struct SettingsView: View {
         ReportStore.deleteAllFiles()
         AvatarStore.deleteAll()
         ImageCache.shared.removeAll()
-        WidgetSharedStore.clear()
         NotificationScheduler.cancelAll()
-        WidgetCenter.shared.reloadAllTimelines()
 
         clearInput = ""
         clearAllDefaults()

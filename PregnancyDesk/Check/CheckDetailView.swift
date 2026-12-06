@@ -269,7 +269,6 @@ struct CheckDetailView: View {
         item.isDone = isDone
         item.note = note
         try? context.save()
-        WidgetSnapshotWriter.refresh(context: context, today: today)
         dismiss()
     }
 

@@ -400,22 +400,6 @@ enum Strings {
         static let openSettings = "去设置"
     }
 
-    enum Widget {
-        static let displayName = "孕期工作台"
-        static let description = "孕周、倒计时和今天的打卡进度"
-        static let small = "孕周与倒计时"
-        static let medium = "孕周、打卡进度与下次产检"
-        static let large = "孕周、三项打卡、心情与产检"
-        static let todayProgress = "今日打卡"
-        static let nextCheck = "下次产检"
-        static let noCheck = "近期暂无安排"
-        static let daysUnit = "天"
-        static let weeksUnit = "周"
-        /// 读不到 App 写入的快照时（如首次安装未打开过 App）不编造孕周，只做提示。
-        static let unavailableTitle = "暂未同步"
-        static let unavailableHint = "打开 App 后这里会显示孕周与打卡"
-    }
-
     // MARK: - 问候语库（30 条，早晨/中午/晚上各 10 条）
 
     enum Greeting {

@@ -112,7 +112,6 @@ struct OnboardingView: View {
             if resolved.didConflict {
                 ToastQueue.enqueue(Strings.Gestation.conflictResolved)
             }
-            WidgetSnapshotWriter.refresh(context: context)
             Haptics.success()
         } catch let error as DateInputError {
             errorMessage = error.message

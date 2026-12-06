@@ -18,7 +18,7 @@ iOS 17+ / SwiftUI + SwiftData / 纯本地存储 / 无网络请求 / 无第三方
 | Swift | 5.9 编译器，语言模式 5.0 |
 | 部署目标 | iOS 17.0 |
 | 设备 | iPhone，仅竖屏 |
-| 依赖 | 无。仅使用系统框架：SwiftUI、SwiftData、Charts、WidgetKit、PhotosUI、LocalAuthentication、UserNotifications、ImageIO、PDFKit（渲染用 UIGraphicsPDFRenderer） |
+| 依赖 | 无。仅使用系统框架：SwiftUI、SwiftData、Charts、PhotosUI、LocalAuthentication、UserNotifications、ImageIO、PDFKit（渲染用 UIGraphicsPDFRenderer） |
 
 ## 2. 快速开始
 
@@ -47,15 +47,14 @@ open PregnancyDesk.xcodeproj
 `PregnancyDesk.xcodeproj/project.pbxproj` 由 `scripts/generate_xcodeproj.py` 确定性生成，
 两种方式产出的 target 与源文件清单一致。
 
-### 真机运行前必改三处
+### 真机运行前必改两处
 
 | 位置 | 现值 | 需改为 |
 | --- | --- | --- |
 | App Bundle Identifier | `com.example.pregnancydesk` | 你自己的标识 |
-| Widget Bundle Identifier | `com.example.pregnancydesk.widget` | 上者加 `.widget` |
-| App Group | `group.com.example.pregnancydesk` | `group.<你的标识>`，App 与 Widget 两个 target 的 entitlements 同步修改 |
+| Development Team | 空 | 你的 Apple ID 团队（Xcode 里选一次即可） |
 
-修改后还需在 Signing & Capabilities 中选择你的 Team，并为两个 target 都添加 App Groups 能力。
+工程不含 App Extension，也不声明 App Group，因此**免费 Apple ID 自签名即可完整运行**，无需付费账号。修改后还需在 Signing & Capabilities 中选择 Team。
 
 ### 单元测试
 
@@ -73,8 +72,7 @@ PregnancyDesk/
 ├── PregnancyDesk.xcodeproj/          # 生成的工程（可直接打开）
 ├── PregnancyDesk/                    # App target
 │   ├── App/                          # 入口、根容器、面容 ID 锁
-│   ├── Common/                       # 设计令牌、文案、日期工具、组件、权限、通知、PDF
-│   │   └── WidgetShared/             # App 与 Widget 共用（快照结构、孕周色阶）
+│   ├── Common/                       # 设计令牌、文案、日期工具、组件、权限、通知、PDF、孕周色阶
 │   ├── Models/                       # SwiftData 实体 + 纯逻辑（孕周、日期解析、状态、预算）
 │   ├── Home/                         # 首页、问候区、五张卡片、头像、引导页
 │   ├── Check/                        # 产检清单、检查详情
@@ -85,8 +83,7 @@ PregnancyDesk/
 │   ├── Settings/                     # 设置、统计、紧急信息、导出 PDF、提醒
 │   ├── Resources/
 │   │   └── Assets.xcassets/          # AppIcon（1024×1024）与 AccentColor
-│   └── Supporting/                   # Info.plist、entitlements
-├── PregnancyDeskWidget/              # Widget Extension target
+│   └── Supporting/                   # Info.plist
 ├── PregnancyDeskTests/               # 单元测试 target
 ├── Config/project.yml                # XcodeGen 规格
 ├── .github/workflows/ios-build.yml    # 无 Mac 时的云端构建流水线
@@ -101,7 +98,7 @@ PregnancyDesk/
 
 - **单一数据源**：`UserProfile` 只保留一条记录，承载日期、目标、提醒、紧急信息与安全开关；其余实体按天或按条目存储。
 - **纯逻辑与 UI 分离**：孕周计算、日期互推、状态判定、预算归集、问候语选取都是无状态枚举/结构体，可脱离 UI 单测。
-- **服务层**：`ReportService`（先落盘再建记录，存储不足不留半截数据）、`DailyService`（按天补齐任务、喝水 300ms 节流）、`NotificationScheduler`（按设置重建本地通知）、`WidgetSnapshotWriter`（写 App Group 快照并刷新时间线）。
+- **服务层**：`ReportService`（先落盘再建记录，存储不足不留半截数据）、`DailyService`（按天补齐任务、喝水 300ms 节流）、`NotificationScheduler`（按设置重建本地通知）。
 - **设计令牌集中**：颜色、字号、间距、圆角、阴影全部在 `Common/DesignToken.swift`，深色模式通过动态色实现。
 - **文案集中**：全部用户可见文案在 `Common/Strings.swift`，含 30 条问候语。
 - **无网络**：全工程没有 `URLSession` 或任何 HTTP 调用；`scripts/validate_project.py` 会检查这一点。
@@ -111,7 +108,7 @@ PregnancyDesk/
 需求文档未覆盖但必须落地的细节，统一在这里说明（与 `docs/需求梳理.md` 第 6 节一致）：
 
 1. **用工规范**：文档未提供代码风格/命名/注释/提交信息规则。本项目采用 Swift API Design Guidelines、类型 PascalCase、成员 camelCase、公共 API 文档注释、Conventional Commits（`feat/fix/test/docs/chore`）。
-2. **标识**：Bundle ID 与 App Group 使用 `com.example.*` 占位，真机运行前需替换。
+2. **标识**：Bundle ID 使用 `com.example.*` 占位，真机运行前需替换。
 3. **头像**：文档要求 6 张内置插画但未给素材，这里用 6 款代码绘制的扁平线条头像（`AvatarIllustration`）替代。若要换成品牌插画，只需替换该视图。
 4. **建议日期只读**：FR-03 写"必做清单可改日期"、FR-04 写"建议日期只读"，两者冲突。实现以 FR-04 为准：建议孕周/建议日期只读，实际日期可改。
 5. **统计横轴**：FR-14 要求"体温、心情按天"同时"横轴为孕周"。实现把每日数据点画在"周 + 天/7"的小数孕周位置（如 12.43 周），两个要求同时满足。
@@ -124,12 +121,13 @@ PregnancyDesk/
 12. **打卡计数**：`3 / 6` 为"当日已完成 / 当日任务总数"，喝水算 1 项，运动与护理按启用条目计。
 13. **面容 ID 时机**：冷启动必须解锁；后台停留超过 60 秒回前台重新解锁。
 14. **图标素材**：文档未提供图标与强调色，这里用脚本生成品牌渐变 + 进度环的 1024×1024 图标，并配置 AccentColor；替换 `AppIcon.png` 即可换成正式视觉稿。
+15. **不做小组件**：需求文档 8.5 与模块清单包含 Widget，需求方于 2026-12-06 决定不做。Widget Extension、App Group 声明与相关快照同步代码已整体移除，工程与签名配置随之简化（免费 Apple ID 即可完整运行）。
 
 ## 6. 已知限制
 
 1. **本仓库在 Windows 环境生成，未经过 Xcode 实际编译**。已通过 `python scripts/validate_project.py` 校验工程结构（pbxproj 对象完整性、每个 Swift 文件归属、括号配平、文案引用、类型唯一性、模块导入完整性、资源目录、无网络代码），但首次在 macOS 打开时仍可能出现个别编译告警，需以 Xcode 的编译结果为准。
 2. **图标为脚本生成的占位设计**：`Assets.xcassets` 已包含 1024×1024 的 AppIcon（品牌渐变 + 进度环，RGB 无 alpha）与 AccentColor，可直接构建出带图标的 App；若要换成正式视觉稿，替换 `AppIcon.appiconset/AppIcon.png` 即可，无需改工程配置。
-3. **面容 ID 与小组件需真机或带小组件的模拟器验证**；模拟器需先 `Features → Face ID → Enrolled` 才能测试解锁。
+3. **面容 ID 需真机或模拟器验证**；模拟器需先 `Features → Face ID → Enrolled` 才能测试解锁。
 4. **本地存储损坏时的兜底**：`ModelContainer` 创建失败会降级为内存容器（当次可用但不持久），不会崩溃，也不会静默删除用户数据。
 5. **PDF 中文字体**依赖系统 PingFang，字号与换行按 A4 计算；极大图片会单独占一页。
 6. **报告单超过 500 张**采用每次追加 60 条的增量加载，缩略图走 ImageIO 降采样与内存缓存。
@@ -154,7 +152,7 @@ docs(readme): 补充真机配置说明
 chore(project): 重新生成 Xcode 工程
 ```
 
-类型限定：`feat`、`fix`、`test`、`docs`、`chore`、`refactor`。作用域使用模块目录名（home/check/daily/health/report/shopping/settings/models/common/widget）。
+类型限定：`feat`、`fix`、`test`、`docs`、`chore`、`refactor`。作用域使用模块目录名（home/check/daily/health/report/shopping/settings/models/common）。
 
 ## 9. 校验脚本
 
@@ -222,11 +220,13 @@ MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面�
 
 三条路，都不经过 App Store 审核：
 
-| 方式 | 费用 | 有效期 | 需要什么 | 小组件 |
-| --- | --- | --- | --- | --- |
-| 免费 Apple ID 自签名（Sideloadly / AltStore） | 0 | 7 天，到期重签 | 一台 Windows 即可 | ✗ App Groups 不被免费证书支持 |
-| 付费开发者 Ad Hoc 分发 | $99/年 | 1 年 | 登记设备 UDID | ✓ |
-| TestFlight 内测 | $99/年 | 每个版本 90 天 | 仅需 beta 审核，不上商店 | ✓ |
+| 方式 | 费用 | 有效期 | 需要什么 |
+| --- | --- | --- | --- |
+| 免费 Apple ID 自签名（Sideloadly / AltStore） | 0 | 7 天，到期重签 | 一台 Windows 即可 |
+| 付费开发者 Ad Hoc 分发 | $99/年 | 1 年 | 登记设备 UDID |
+| TestFlight 内测 | $99/年 | 每个版本 90 天 | 仅需 beta 审核，不上商店 |
+
+工程不含 App Extension、不声明 App Group，因此**免费证书即可完整运行全部功能**，不存在「某块功能因权限不可用」的情况。
 
 #### Windows 上完成自签名安装（无需 Mac）
 
@@ -239,9 +239,7 @@ MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面�
 5. 手机上：设置 → 通用 → VPN 与设备管理 → 信任你的开发者证书，然后就能打开 App。
 6. **7 天后过期**：重复第 4 步即可，同一 Bundle ID 覆盖安装，本地数据保留。想免手动续签，用 AltStore + AltServer，在同一 Wi-Fi 下自动刷新。
 
-免费证书的已知限制：不支持 App Groups。App 与小组件因此无法共享数据，小组件会显示「暂未同步 / 打开 App 后这里会显示孕周与打卡」，**不会显示任何孕周数字**（避免给出错误信息）。App 主体（首页、产检、每日、健康、报告、购物、设置、PDF 导出）不受影响。免费账号同时最多自签 3 个 App。
-
-首次安装后尚未打开过 App 时，小组件同样显示该提示；打开一次 App 写完快照即恢复。
+免费账号的限制只在两个地方：同时最多自签 3 个 App，以及证书 7 天到期需重签。
 
 #### 持续签名（7 天到期怎么办）
 
@@ -260,12 +258,8 @@ MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面�
 
 `SideStore` 自动路线：用 pairing file 让手机自己作为刷新主机，配 `LocalDevVPN` 在后台运行，无需电脑常驻；首次配对步骤比 AltStore 多一步。
 
-若打算长期使用，**付费账号（$99/年）比省下的 52 次重签更划算**，且能启用 App Groups 让小组件正常工作。
+若打算长期使用，**付费账号（$99/年）比省下的 52 次重签更划算**。
 
 产物的保留期已设为 90 天，续签时可直接复用同一份 `PregnancyDesk-unsigned.ipa`，不必重新构建。
-
-#### 想要小组件也正常
-
-需使用付费开发者账号（$99/年），改用 Ad Hoc：在开发者后台登记设备 UDID，为 App 与 Widget 两个 target 配置 `group.com.example.pregnancydesk` 对应的 App Group，`xcodebuild -exportArchive` 导出已签名 ipa 后用 Apple Configurator 或直接安装。
 
 免费签名与证书配置属于账号侧操作，需要你本人登录 Apple 账号，这一步无法由代码完成。

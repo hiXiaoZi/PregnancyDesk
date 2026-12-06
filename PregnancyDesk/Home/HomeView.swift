@@ -184,7 +184,6 @@ struct HomeView: View {
             onEditWaterTotal: { activeSheet = .waterTotal },
             onToggle: { task in
                 DailyService.toggle(task, context: context)
-                refreshSnapshot()
             },
             onManage: { activeSheet = .dailyManage }
         )
@@ -248,7 +247,7 @@ struct HomeView: View {
     private func sheetContent(for sheet: HomeSheet) -> some View {
         switch sheet {
         case .avatar:
-            AvatarPickerSheet(profile: profile) { refreshSnapshot() }
+            AvatarPickerSheet(profile: profile)
         case .dailyManage:
             DailyManageView(profile: profile, date: today)
         case .waterTotal:
@@ -258,16 +257,11 @@ struct HomeView: View {
             ) { total in
                 guard let waterTask else { return }
                 DailyService.setWaterTotal(total, task: waterTask, goal: profile.waterGoal, context: context)
-                refreshSnapshot()
             }
         case .health:
-            HealthRecordSheet(profile: profile, date: today, existing: todayHealth) {
-                refreshSnapshot()
-            }
+            HealthRecordSheet(profile: profile, date: today, existing: todayHealth)
         case .reportImport:
-            ReportImportSheet(profile: profile) {
-                refreshSnapshot()
-            }
+            ReportImportSheet(profile: profile)
         }
     }
 
@@ -276,20 +270,14 @@ struct HomeView: View {
     private func adjustWater(by delta: Int) {
         guard let waterTask else { return }
         DailyService.adjustWater(by: delta, task: waterTask, goal: profile.waterGoal, context: context)
-        refreshSnapshot()
     }
 
     private func prepareToday() {
         today = Date()
         DailyService.ensureTasks(for: today, templates: templates, context: context)
-        refreshSnapshot()
         if let message = ToastQueue.dequeue() {
             toastMessage = message
         }
-    }
-
-    private func refreshSnapshot() {
-        WidgetSnapshotWriter.refresh(context: context, today: today)
     }
 
     private func handleDeepLink(_ url: URL) {

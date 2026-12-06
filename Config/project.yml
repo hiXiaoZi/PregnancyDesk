@@ -24,42 +24,15 @@ targets:
       - path: PregnancyDesk
         excludes:
           - "Supporting/Info.plist"
-          - "Supporting/PregnancyDesk.entitlements"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.pregnancydesk
         INFOPLIST_FILE: PregnancyDesk/Supporting/Info.plist
-        CODE_SIGN_ENTITLEMENTS: PregnancyDesk/Supporting/PregnancyDesk.entitlements
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
-        ENABLE_PREVIEWS: YES
-        SWIFT_EMIT_LOC_STRINGS: YES
-    dependencies:
-      - target: PregnancyDeskWidget
-        embed: true
-
-  PregnancyDeskWidget:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: PregnancyDeskWidget
-        excludes:
-          - "Info.plist"
-          - "PregnancyDeskWidget.entitlements"
-      - path: PregnancyDesk/Common/Strings.swift
-      - path: PregnancyDesk/Common/WidgetShared
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.pregnancydesk.widget
-        INFOPLIST_FILE: PregnancyDeskWidget/Info.plist
-        CODE_SIGN_ENTITLEMENTS: PregnancyDeskWidget/PregnancyDeskWidget.entitlements
-        GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
-        SKIP_INSTALL: YES
         ENABLE_PREVIEWS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
 

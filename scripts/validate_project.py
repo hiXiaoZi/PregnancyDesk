@@ -108,11 +108,6 @@ def check_pbxproj() -> None:
         if count == 0:
             fail(f"Swift 文件未加入任何 target：{path.relative_to(ROOT)}")
 
-    # 共享文件应恰好被两个 target 引用（App + Widget）
-    for shared in ("Strings.swift", "PregnancyColorScale.swift", "WidgetSnapshot.swift"):
-        if membership.get(shared, 0) < 2:
-            warn(f"{shared} 未同时加入 App 与 Widget target")
-
 
 # ---------------------------------------------------------------- Swift 结构
 
@@ -198,8 +193,6 @@ def check_imports() -> None:
         "LocalAuthentication": ("LAContext",),
         "UserNotifications": ("UNUserNotificationCenter", "UNNotificationRequest",
                               "UNMutableNotificationContent", "UNNotificationSettings"),
-        "WidgetKit": ("TimelineProvider", "StaticConfiguration", "TimelineEntry",
-                      "WidgetCenter", "WidgetConfiguration"),
         "XCTest": ("XCTestCase", "XCTAssert"),
     }
 

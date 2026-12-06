@@ -2,10 +2,12 @@
 """生成 PregnancyDesk.xcodeproj/project.pbxproj。
 
 背景：本机为 Windows，没有 Xcode / XcodeGen，工程文件由脚本确定性生成，
-避免手写 pbxproj 的漏项与错号。生成的工程包含三个 target：
-  - PregnancyDesk（App，嵌入扩展）
-  - PregnancyDeskWidget（Widget Extension，与 App 共享 App Group）
+避免手写 pbxproj 的漏项与错号。生成的工程包含两个 target：
+  - PregnancyDesk（App）
   - PregnancyDeskTests（单元测试，宿主为 App）
+
+不含 Widget Extension：需求方于 2026-12-06 决定不做小组件，随之取消
+App Group 依赖，免费证书自签名不再受 App Groups 权限限制。
 
 用法：
     python scripts/generate_xcodeproj.py
@@ -22,11 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 APP_NAME = "PregnancyDesk"
-WIDGET_NAME = "PregnancyDeskWidget"
 TESTS_NAME = "PregnancyDeskTests"
 
 BUNDLE_ID = "com.example.pregnancydesk"
-WIDGET_BUNDLE_ID = "com.example.pregnancydesk.widget"
 TESTS_BUNDLE_ID = "com.example.pregnancydesk.tests"
 
 DEPLOYMENT_TARGET = "17.0"
@@ -38,13 +38,6 @@ SOURCE_EXTS = {".swift", ".plist", ".entitlements"}
 
 # 资源目录（图标与强调色），作为 folder reference 进入 Resources 阶段。
 ASSET_CATALOG = ROOT / "PregnancyDesk" / "Resources" / "Assets.xcassets"
-
-# Widget 与 App 共享的源码（App Group 快照结构、色阶、文案）。
-SHARED_FILES = [
-    ROOT / "PregnancyDesk/Common/Strings.swift",
-    ROOT / "PregnancyDesk/Common/WidgetShared/PregnancyColorScale.swift",
-    ROOT / "PregnancyDesk/Common/WidgetShared/WidgetSnapshot.swift",
-]
 
 
 def oid(*parts: str) -> str:
@@ -71,7 +64,6 @@ class ProjectWriter:
         self.objects: dict[str, list[str]] = {}
         self.file_ref_ids: dict[Path, str] = {}
         self.app_sources = collect_files(ROOT / APP_NAME)
-        self.widget_sources = collect_files(ROOT / WIDGET_NAME)
         self.test_sources = collect_files(ROOT / TESTS_NAME)
 
     # ---------- 基础设施 ----------
@@ -164,17 +156,14 @@ class ProjectWriter:
 
     def generate(self) -> str:
         app_group = self.make_group(ROOT / APP_NAME, APP_NAME)
-        widget_group = self.make_group(ROOT / WIDGET_NAME, WIDGET_NAME)
         tests_group = self.make_group(ROOT / TESTS_NAME, TESTS_NAME)
 
         products_group = oid("group", "Products")
         app_product = oid("product", APP_NAME)
-        widget_product = oid("product", WIDGET_NAME)
         test_product = oid("product", TESTS_NAME)
 
         product_ids = [
             (app_product, f"{APP_NAME}.app", "wrapper.application"),
-            (widget_product, f"{WIDGET_NAME}.appex", "wrapper.app-extension"),
             (test_product, f"{TESTS_NAME}.xctest", "wrapper.cfbundle"),
         ]
         for product_id, filename, file_type in product_ids:
@@ -194,7 +183,6 @@ class ProjectWriter:
             "\t\t\tisa = PBXGroup;\n"
             "\t\t\tchildren = (\n"
             f"\t\t\t\t{app_product},\n"
-            f"\t\t\t\t{widget_product},\n"
             f"\t\t\t\t{test_product},\n"
             "\t\t\t);\n"
             "\t\t\tname = Products;\n"
@@ -209,7 +197,6 @@ class ProjectWriter:
             "\t\t\tisa = PBXGroup;\n"
             "\t\t\tchildren = (\n"
             f"\t\t\t\t{app_group},\n"
-            f"\t\t\t\t{widget_group},\n"
             f"\t\t\t\t{tests_group},\n"
             f"\t\t\t\t{products_group},\n"
             "\t\t\t);\n"
@@ -218,83 +205,39 @@ class ProjectWriter:
         )
         self.add("PBXGroup", main_group, main_body)
 
-        # 三个 target 的构建阶段
+        # 两个 target 的构建阶段
         app_phase = oid("phase", APP_NAME, "sources")
-        widget_phase = oid("phase", WIDGET_NAME, "sources")
         tests_phase = oid("phase", TESTS_NAME, "sources")
 
         app_build_files = [self.build_file(APP_NAME, path) for path in self.app_sources if path.suffix == ".swift"]
-        widget_paths = [p for p in self.widget_sources if p.suffix == ".swift"] + [
-            path for path in SHARED_FILES if path.exists()
-        ]
-        widget_build_files = [self.build_file(WIDGET_NAME, path) for path in widget_paths]
         tests_build_files = [self.build_file(TESTS_NAME, path) for path in self.test_sources if path.suffix == ".swift"]
 
         self.add_phase("PBXSourcesBuildPhase", app_phase, "Sources", app_build_files)
-        self.add_phase("PBXSourcesBuildPhase", widget_phase, "Sources", widget_build_files)
         self.add_phase("PBXSourcesBuildPhase", tests_phase, "Sources", tests_build_files)
 
         app_frameworks = oid("phase", APP_NAME, "frameworks")
-        widget_frameworks = oid("phase", WIDGET_NAME, "frameworks")
         tests_frameworks = oid("phase", TESTS_NAME, "frameworks")
-        for phase_id in (app_frameworks, widget_frameworks, tests_frameworks):
+        for phase_id in (app_frameworks, tests_frameworks):
             self.add_empty_phase("PBXFrameworksBuildPhase", phase_id, None)
 
         app_resources = oid("phase", APP_NAME, "resources")
-        widget_resources = oid("phase", WIDGET_NAME, "resources")
         tests_resources = oid("phase", TESTS_NAME, "resources")
 
         app_resource_files: list[str] = []
         if ASSET_CATALOG.exists():
             app_resource_files.append(self.build_file(APP_NAME, ASSET_CATALOG, phase="Resources"))
         self.add_phase("PBXResourcesBuildPhase", app_resources, "Resources", app_resource_files)
-        for phase_id in (widget_resources, tests_resources):
-            self.add_empty_phase("PBXResourcesBuildPhase", phase_id, None)
+        self.add_empty_phase("PBXResourcesBuildPhase", tests_resources, None)
 
-        # App 嵌入 Widget 扩展
-        embed_phase = oid("phase", APP_NAME, "embed")
-        embed_build_file = oid("buildFile", APP_NAME, WIDGET_NAME, "embed")
-        embed_file_body = (
-            "{\n"
-            "\t\t\tisa = PBXBuildFile;\n"
-            f"\t\t\tfileRef = {widget_product} /* {WIDGET_NAME}.appex */;\n"
-            "\t\t\tsettings = {\n"
-            "\t\t\t\tATTRIBUTES = (\n"
-            "\t\t\t\t\tRemoveHeadersOnCopy,\n"
-            "\t\t\t\t);\n"
-            "\t\t\t};\n"
-            "\t\t}"
-        )
-        self.add("PBXBuildFile", embed_build_file, embed_file_body)
-        embed_body = (
-            "{\n"
-            "\t\t\tisa = PBXCopyFilesBuildPhase;\n"
-            "\t\t\tbuildActionMask = 2147483647;\n"
-            '\t\t\tdstPath = "";\n'
-            "\t\t\tdstSubfolderSpec = 13;\n"
-            "\t\t\tfiles = (\n"
-            f"\t\t\t\t{embed_build_file},\n"
-            "\t\t\t);\n"
-            "\t\t\tname = \"Embed Foundation Extensions\";\n"
-            "\t\t\trunOnlyForDeploymentPostprocessing = 0;\n"
-            "\t\t}"
-        )
-        self.add("PBXCopyFilesBuildPhase", embed_phase, embed_body)
-
-        # 依赖与代理
-        app_dep = oid("dependency", APP_NAME, WIDGET_NAME)
-        app_proxy = oid("proxy", APP_NAME, WIDGET_NAME)
+        # 依赖与代理：测试宿主为 App
         tests_dep = oid("dependency", TESTS_NAME, APP_NAME)
         tests_proxy = oid("proxy", TESTS_NAME, APP_NAME)
 
-        self.add_proxy(app_proxy, WIDGET_NAME, widget_product, "wrapper.app-extension")
         self.add_proxy(tests_proxy, APP_NAME, app_product, "wrapper.application")
-        self.add_dependency(app_dep, app_proxy, WIDGET_NAME)
         self.add_dependency(tests_dep, tests_proxy, APP_NAME)
 
-        # 三个 target
+        # 两个 target
         app_target = oid("target", APP_NAME)
-        widget_target = oid("target", WIDGET_NAME)
         tests_target = oid("target", TESTS_NAME)
 
         self.add_target(
@@ -302,18 +245,9 @@ class ProjectWriter:
             target_id=app_target,
             product_id=app_product,
             product_type="com.apple.product-type.application",
-            build_phases=[app_phase, app_frameworks, app_resources, embed_phase],
-            dependencies=[app_dep],
-            config_list=oid("configList", APP_NAME),
-        )
-        self.add_target(
-            name=WIDGET_NAME,
-            target_id=widget_target,
-            product_id=widget_product,
-            product_type="com.apple.product-type.app-extension",
-            build_phases=[widget_phase, widget_frameworks, widget_resources],
+            build_phases=[app_phase, app_frameworks, app_resources],
             dependencies=[],
-            config_list=oid("configList", WIDGET_NAME),
+            config_list=oid("configList", APP_NAME),
         )
         self.add_target(
             name=TESTS_NAME,
@@ -327,7 +261,6 @@ class ProjectWriter:
 
         # 构建配置
         self.add_target_config(APP_NAME, oid("configList", APP_NAME), self.app_settings())
-        self.add_target_config(WIDGET_NAME, oid("configList", WIDGET_NAME), self.widget_settings())
         self.add_target_config(TESTS_NAME, oid("configList", TESTS_NAME), self.test_settings())
 
         # 工程本体
@@ -337,7 +270,6 @@ class ProjectWriter:
 
         target_attributes = [
             f"\t\t\t\t{app_target} = {{\n\t\t\t\t\tCreatedOnToolsVersion = 15.0;\n\t\t\t\t}};",
-            f"\t\t\t\t{widget_target} = {{\n\t\t\t\t\tCreatedOnToolsVersion = 15.0;\n\t\t\t\t}};",
             (
                 f"\t\t\t\t{tests_target} = {{\n"
                 "\t\t\t\t\tCreatedOnToolsVersion = 15.0;\n"
@@ -374,7 +306,6 @@ class ProjectWriter:
             '\t\t\tprojectRoot = "";\n'
             "\t\t\ttargets = (\n"
             f"\t\t\t\t{app_target},\n"
-            f"\t\t\t\t{widget_target},\n"
             f"\t\t\t\t{tests_target},\n"
             "\t\t\t);\n"
             "\t\t}"
@@ -386,7 +317,6 @@ class ProjectWriter:
         order = [
             "PBXBuildFile",
             "PBXContainerItemProxy",
-            "PBXCopyFilesBuildPhase",
             "PBXFileReference",
             "PBXFrameworksBuildPhase",
             "PBXGroup",
@@ -596,7 +526,6 @@ class ProjectWriter:
         base = {
             "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
             "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
-            "CODE_SIGN_ENTITLEMENTS": f"{APP_NAME}/Supporting/{APP_NAME}.entitlements",
             "CODE_SIGN_STYLE": "Automatic",
             "CURRENT_PROJECT_VERSION": BUILD_VERSION,
             "DEVELOPMENT_TEAM": '""',
@@ -610,26 +539,6 @@ class ProjectWriter:
             "SUPPORTED_PLATFORMS": '"iphoneos iphonesimulator"',
             "SUPPORTS_MACCATALYST": "NO",
             "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
-            "SWIFT_EMIT_LOC_STRINGS": "YES",
-            "TARGETED_DEVICE_FAMILY": "1",
-        }
-        return {"Debug": base, "Release": base}
-
-    def widget_settings(self) -> dict[str, dict[str, str]]:
-        base = {
-            "CODE_SIGN_ENTITLEMENTS": f"{WIDGET_NAME}/{WIDGET_NAME}.entitlements",
-            "CODE_SIGN_STYLE": "Automatic",
-            "CURRENT_PROJECT_VERSION": BUILD_VERSION,
-            "DEVELOPMENT_TEAM": '""',
-            "ENABLE_PREVIEWS": "YES",
-            "GENERATE_INFOPLIST_FILE": "NO",
-            "INFOPLIST_FILE": f"{WIDGET_NAME}/Info.plist",
-            "LD_RUNPATH_SEARCH_PATHS": '(\n\t\t\t\t\t"$(inherited)",\n\t\t\t\t\t"@executable_path/Frameworks",\n\t\t\t\t\t"@executable_path/../../Frameworks",\n\t\t\t\t)',
-            "MARKETING_VERSION": MARKETING_VERSION,
-            "PRODUCT_BUNDLE_IDENTIFIER": WIDGET_BUNDLE_ID,
-            "PRODUCT_NAME": '"$(TARGET_NAME)"',
-            "SKIP_INSTALL": "YES",
-            "SUPPORTED_PLATFORMS": '"iphoneos iphonesimulator"',
             "SWIFT_EMIT_LOC_STRINGS": "YES",
             "TARGETED_DEVICE_FAMILY": "1",
         }
@@ -772,7 +681,6 @@ def main() -> int:
         return 1
 
     print(f"App 源文件：{len(writer.app_sources)}")
-    print(f"Widget 源文件：{len(writer.widget_sources)}（另加共享文件 {len(SHARED_FILES)}）")
     print(f"测试源文件：{len(writer.test_sources)}")
 
     if args.check:

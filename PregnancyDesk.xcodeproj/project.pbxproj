@@ -62,6 +62,10 @@
 			isa = PBXBuildFile;
 			fileRef = 48BFDD4C4D7157DDA1B72BFE /* PermissionManager.swift */;
 		};
+		51895536E99BBD789F827EE5 = {
+			isa = PBXBuildFile;
+			fileRef = 5D2837D45982530B606D8A60 /* PregnancyColorScale.swift */;
+		};
 		4AEE9338E3C48B175C53B5A6 = {
 			isa = PBXBuildFile;
 			fileRef = 66A544167AF8BE013017A9CF /* ShareSheet.swift */;
@@ -77,18 +81,6 @@
 		178F3479FB28AE52C2FDCE0E = {
 			isa = PBXBuildFile;
 			fileRef = D08C7FE4CCBA4F878D269DD2 /* ViewComponents.swift */;
-		};
-		777D8CF0348ADEC7A661B463 = {
-			isa = PBXBuildFile;
-			fileRef = 0FB59E62F25F7FE68C6B0DAB /* PregnancyColorScale.swift */;
-		};
-		3576EB69F73D32EF1B34B764 = {
-			isa = PBXBuildFile;
-			fileRef = B9DC1D83FE39FA4716288B71 /* WidgetSnapshot.swift */;
-		};
-		C3C0A39536CFF3B2557FCE46 = {
-			isa = PBXBuildFile;
-			fileRef = 8B5BF26B503FEDC4B7928C21 /* WidgetSnapshotWriter.swift */;
 		};
 		7089AF485A2847EC8DDC9FB3 = {
 			isa = PBXBuildFile;
@@ -262,26 +254,6 @@
 			isa = PBXBuildFile;
 			fileRef = FF0F4ED247EFC44101205E33 /* ShoppingItemEditor.swift */;
 		};
-		072CA220A1D96A1099D297C1 = {
-			isa = PBXBuildFile;
-			fileRef = 2A9D72AD6C0E8D90E3A565D9 /* PregnancyWidget.swift */;
-		};
-		A041A8C32C42172D38E04840 = {
-			isa = PBXBuildFile;
-			fileRef = F738F82EB9D7DD16539C108F /* PregnancyWidgetBundle.swift */;
-		};
-		8ACE4357DE245D065699D763 = {
-			isa = PBXBuildFile;
-			fileRef = 4BE31C921DAF72054B74C7D9 /* Strings.swift */;
-		};
-		62D964A51464C466B6881D32 = {
-			isa = PBXBuildFile;
-			fileRef = 0FB59E62F25F7FE68C6B0DAB /* PregnancyColorScale.swift */;
-		};
-		BA4B8F1DA26FB6EDA3BC4561 = {
-			isa = PBXBuildFile;
-			fileRef = B9DC1D83FE39FA4716288B71 /* WidgetSnapshot.swift */;
-		};
 		0DD6B46121704FCC51E6FF51 = {
 			isa = PBXBuildFile;
 			fileRef = 7FC8FA258A5A6D04B0BBAC76 /* CheckStatusTests.swift */;
@@ -310,25 +282,9 @@
 			isa = PBXBuildFile;
 			fileRef = C581ED4415FE41AA8BEAD1C1 /* Assets.xcassets */;
 		};
-		627A2934B7D1B348B993B851 = {
-			isa = PBXBuildFile;
-			fileRef = 322BC2B45F9D67FFF87EE780 /* PregnancyDeskWidget.appex */;
-			settings = {
-				ATTRIBUTES = (
-					RemoveHeadersOnCopy,
-				);
-			};
-		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		F288DE324C6ED33460741E1C = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 5F6C9368EDA9ECD3327F7DD5 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F636C67C8D6CB6F769A3114D;
-			remoteInfo = PregnancyDeskWidget;
-		};
 		4CA2690D4CBC690E165B22E6 = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5F6C9368EDA9ECD3327F7DD5 /* Project object */;
@@ -337,20 +293,6 @@
 			remoteInfo = PregnancyDesk;
 		};
 /* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		B17D4F06D3227C856C708D83 = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				627A2934B7D1B348B993B851,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A2BB0AA846CDE7A56430FC4A = {
@@ -381,18 +323,6 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = CheckListView.swift;
-			sourceTree = "<group>";
-		};
-		0FB59E62F25F7FE68C6B0DAB = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = PregnancyColorScale.swift;
-			sourceTree = "<group>";
-		};
-		B9DC1D83FE39FA4716288B71 = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = WidgetSnapshot.swift;
 			sourceTree = "<group>";
 		};
 		B3C23E1A668420A1E0B260B4 = {
@@ -449,6 +379,12 @@
 			path = PermissionManager.swift;
 			sourceTree = "<group>";
 		};
+		5D2837D45982530B606D8A60 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PregnancyColorScale.swift;
+			sourceTree = "<group>";
+		};
 		66A544167AF8BE013017A9CF = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -471,12 +407,6 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = ViewComponents.swift;
-			sourceTree = "<group>";
-		};
-		8B5BF26B503FEDC4B7928C21 = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = WidgetSnapshotWriter.swift;
 			sourceTree = "<group>";
 		};
 		E231C38658A625117F68794B = {
@@ -749,36 +679,6 @@
 			path = Info.plist;
 			sourceTree = "<group>";
 		};
-		232ACC5A9DEDB49943CAC305 = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.plist.entitlements;
-			path = PregnancyDesk.entitlements;
-			sourceTree = "<group>";
-		};
-		BAD4896786370AE9DD36D0F0 = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.plist.xml;
-			path = Info.plist;
-			sourceTree = "<group>";
-		};
-		95B6AE40F06CFD32A081CEB8 = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.plist.entitlements;
-			path = PregnancyDeskWidget.entitlements;
-			sourceTree = "<group>";
-		};
-		2A9D72AD6C0E8D90E3A565D9 = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = PregnancyWidget.swift;
-			sourceTree = "<group>";
-		};
-		F738F82EB9D7DD16539C108F = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = PregnancyWidgetBundle.swift;
-			sourceTree = "<group>";
-		};
 		7FC8FA258A5A6D04B0BBAC76 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -822,13 +722,6 @@
 			path = PregnancyDesk.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		322BC2B45F9D67FFF87EE780 = {
-			isa = PBXFileReference;
-			explicitFileType = wrapper.app-extension;
-			includeInIndex = 0;
-			path = PregnancyDeskWidget.appex;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
 		5DD63099E6B2F863BC7B305C = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
@@ -840,13 +733,6 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		FDD84C0CC9E6E48175CA7AE0 = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		87540D47036ABD4A38BD62F1 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -882,19 +768,9 @@
 			path = Check;
 			sourceTree = "<group>";
 		};
-		E4004E89C770B90F015957E0 = {
-			isa = PBXGroup;
-			children = (
-				0FB59E62F25F7FE68C6B0DAB,
-				B9DC1D83FE39FA4716288B71,
-			);
-			path = WidgetShared;
-			sourceTree = "<group>";
-		};
 		A5AEA0A7DF5A70DAB1A1FECE = {
 			isa = PBXGroup;
 			children = (
-				E4004E89C770B90F015957E0,
 				B3C23E1A668420A1E0B260B4,
 				1BADD981729B6CE828038846,
 				45C123125473B47F59CD1357,
@@ -904,11 +780,11 @@
 				26877391D4F2C14C31B7384F,
 				AD220F8551DF32518694BB31,
 				48BFDD4C4D7157DDA1B72BFE,
+				5D2837D45982530B606D8A60,
 				66A544167AF8BE013017A9CF,
 				4BE31C921DAF72054B74C7D9,
 				BA529A838D34D7BBE02A9078,
 				D08C7FE4CCBA4F878D269DD2,
-				8B5BF26B503FEDC4B7928C21,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -1017,7 +893,6 @@
 			isa = PBXGroup;
 			children = (
 				C5ADB4832CEADE60999D72E2,
-				232ACC5A9DEDB49943CAC305,
 			);
 			path = Supporting;
 			sourceTree = "<group>";
@@ -1041,17 +916,6 @@
 			path = PregnancyDesk;
 			sourceTree = "<group>";
 		};
-		10EEBE1240030A9DA27C08DE = {
-			isa = PBXGroup;
-			children = (
-				BAD4896786370AE9DD36D0F0,
-				95B6AE40F06CFD32A081CEB8,
-				2A9D72AD6C0E8D90E3A565D9,
-				F738F82EB9D7DD16539C108F,
-			);
-			path = PregnancyDeskWidget;
-			sourceTree = "<group>";
-		};
 		D34FF646332E45DF7E2AE3D7 = {
 			isa = PBXGroup;
 			children = (
@@ -1069,7 +933,6 @@
 			isa = PBXGroup;
 			children = (
 				48DBB18D78529046F9EE3436,
-				322BC2B45F9D67FFF87EE780,
 				5DD63099E6B2F863BC7B305C,
 			);
 			name = Products;
@@ -1079,7 +942,6 @@
 			isa = PBXGroup;
 			children = (
 				2A511492F57F6D326C689F02,
-				10EEBE1240030A9DA27C08DE,
 				D34FF646332E45DF7E2AE3D7,
 				236AEBBEFFAB8083DC07C828,
 			);
@@ -1095,34 +957,15 @@
 				B5195EB73F311C620D268A84,
 				FDD84C0CC9E6E48175CA7AE0,
 				CE8B5B3352584C57B01543B6,
-				B17D4F06D3227C856C708D83,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				BFE8568CABA7411BDE8CCEFD,
 			);
 			name = PregnancyDesk;
 			productName = PregnancyDesk;
 			productReference = 48DBB18D78529046F9EE3436 /* PregnancyDesk */;
 			productType = "com.apple.product-type.application";
-		};
-		F636C67C8D6CB6F769A3114D = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B419D295280501724DA281FB;
-			buildPhases = (
-				1EFDA843BAA4FB760B68E2E2,
-				87540D47036ABD4A38BD62F1,
-				0EA3232F853332B5DEB52225,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = PregnancyDeskWidget;
-			productName = PregnancyDeskWidget;
-			productReference = 322BC2B45F9D67FFF87EE780 /* PregnancyDeskWidget */;
-			productType = "com.apple.product-type.app-extension";
 		};
 		A26218F29267F16A23525D70 = {
 			isa = PBXNativeTarget;
@@ -1155,9 +998,6 @@
 				758F04994133B2F94A906C9D = {
 					CreatedOnToolsVersion = 15.0;
 				};
-				F636C67C8D6CB6F769A3114D = {
-					CreatedOnToolsVersion = 15.0;
-				};
 				A26218F29267F16A23525D70 = {
 					CreatedOnToolsVersion = 15.0;
 					TestTargetID = 758F04994133B2F94A906C9D;
@@ -1179,7 +1019,6 @@
 			projectRoot = "";
 			targets = (
 				758F04994133B2F94A906C9D,
-				F636C67C8D6CB6F769A3114D,
 				A26218F29267F16A23525D70,
 			);
 		};
@@ -1191,13 +1030,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				802B22994751499FFFF37A18,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0EA3232F853332B5DEB52225 = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1229,13 +1061,11 @@
 				2091AF2D8762F1551533D435,
 				82B665C062A66E917D871BCC,
 				B21CB572BC5493AD364EA910,
+				51895536E99BBD789F827EE5,
 				4AEE9338E3C48B175C53B5A6,
 				011E6570AC67F76C06083A98,
 				8DDEC8B495A1A0F75B7B1A03,
 				178F3479FB28AE52C2FDCE0E,
-				777D8CF0348ADEC7A661B463,
-				3576EB69F73D32EF1B34B764,
-				C3C0A39536CFF3B2557FCE46,
 				7089AF485A2847EC8DDC9FB3,
 				08DD92B9F435D3CBD766CB39,
 				464AFB2770E1D1F91762575A,
@@ -1282,18 +1112,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		1EFDA843BAA4FB760B68E2E2 = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				072CA220A1D96A1099D297C1,
-				A041A8C32C42172D38E04840,
-				8ACE4357DE245D065699D763,
-				62D964A51464C466B6881D32,
-				BA4B8F1DA26FB6EDA3BC4561,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		FDFE2FDE0EAB7621EB8F58CF = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1310,11 +1128,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		BFE8568CABA7411BDE8CCEFD = {
-			isa = PBXTargetDependency;
-			target = F636C67C8D6CB6F769A3114D /* PregnancyDeskWidget */;
-			targetProxy = F288DE324C6ED33460741E1C /* PBXContainerItemProxy */;
-		};
 		74D4C8A11607BFB9C05E42D2 = {
 			isa = PBXTargetDependency;
 			target = 758F04994133B2F94A906C9D /* PregnancyDesk */;
@@ -1328,7 +1141,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = PregnancyDesk/Supporting/PregnancyDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -1355,7 +1167,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = PregnancyDesk/Supporting/PregnancyDesk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -1372,56 +1183,6 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
-		3E8B2900427E945FE5483A43 = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PregnancyDeskWidget/PregnancyDeskWidget.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PregnancyDeskWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.pregnancydesk.widget;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		99296492CFE6CBEFB6C504EC = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PregnancyDeskWidget/PregnancyDeskWidget.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PregnancyDeskWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.pregnancydesk.widget;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -1522,15 +1283,6 @@
 			buildConfigurations = (
 				129E8740A2451E1860052C73 /* Debug */,
 				C3A0474AFD63E6CA4E8F616C /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		B419D295280501724DA281FB = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				3E8B2900427E945FE5483A43 /* Debug */,
-				99296492CFE6CBEFB6C504EC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

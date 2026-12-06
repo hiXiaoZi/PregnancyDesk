@@ -44,9 +44,6 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, newPhase in
             handleScenePhase(newPhase)
         }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            refreshForNewDay()
-        }
     }
 
     // MARK: - 启动
@@ -60,7 +57,6 @@ struct RootView: View {
         AppDataSeeder.seedIfNeeded(context: context, profile: profile)
         detectDateRollback(profile: profile)
         lock.prepare(lockEnabled: profile.lockEnabled)
-        WidgetSnapshotWriter.refresh(context: context)
     }
 
     private func handleScenePhase(_ phase: ScenePhase) {
@@ -72,7 +68,6 @@ struct RootView: View {
         case .active:
             AppDataSeeder.seedIfNeeded(context: context, profile: profile)
             detectDateRollback(profile: profile)
-            WidgetSnapshotWriter.refresh(context: context)
         case .background:
             try? context.save()
         default:
@@ -93,9 +88,5 @@ struct RootView: View {
             profile.lastKnownDay = today
         }
         try? context.save()
-    }
-
-    private func refreshForNewDay() {
-        WidgetSnapshotWriter.refresh(context: context)
     }
 }
