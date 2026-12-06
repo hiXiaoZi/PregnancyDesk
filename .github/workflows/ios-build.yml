@@ -108,6 +108,26 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tee xcodebuild-test.log
 
+      - name: 打包未签名 ipa（供手机侧自签名安装）
+        run: |
+          set -euo pipefail
+          # 设备架构 Release 构建，不带签名；签名由手机侧的 Sideloadly / AltStore 完成。
+          xcodebuild build \
+            -project "$APP_NAME.xcodeproj" \
+            -scheme "$APP_NAME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build-device \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild-device.log
+          APP="build-device/Build/Products/Release-iphoneos/$APP_NAME.app"
+          test -d "$APP" || { echo "未找到设备版 .app"; exit 1; }
+          rm -rf Payload dist
+          mkdir -p Payload dist
+          cp -R "$APP" Payload/
+          zip -qry "dist/$APP_NAME-unsigned.ipa" Payload
+          ls -lh "dist/$APP_NAME-unsigned.ipa"
+
       - name: 写入任务摘要
         if: always()
         run: |
@@ -116,6 +136,7 @@ jobs:
             echo ""
             echo "- 模拟器 UDID：\`${{ steps.sim.outputs.udid }}\`"
             echo "- 产物：\`$APP_NAME-simulator.zip\`（未签名模拟器版）"
+            echo "- 可自签名安装：\`$APP_NAME-unsigned.ipa\`（用 Sideloadly / AltStore 以 Apple ID 签名后装入手机）"
             echo "- 截图：\`screenshots/01-onboarding.png\`"
             echo "- 测试结果：\`TestResults.xcresult\`"
             echo ""
@@ -129,6 +150,7 @@ jobs:
           name: ios-build-${{ github.run_number }}
           path: |
             screenshots/**
+            dist/**
             build/TestResults.xcresult
             xcodebuild-*.log
           if-no-files-found: warn

@@ -210,12 +210,31 @@ xcodebuild -project PregnancyDesk.xcodeproj -scheme PregnancyDesk \
 
 MacinCloud、MacStadium 等按小时计费（约 $1/小时起），远程桌面进去就是完整 Xcode，可直接用 Xcode 打开 `PregnancyDesk.xcodeproj` 运行与调试，也可以连真机。
 
-### 装到真机需要什么
+### 不上架 App Store，怎么装到自己手机上
 
-| 目标 | 前置条件 |
-| --- | --- |
-| 只在模拟器里看 | 上述任一方式产出的模拟器版 `.app` 即可（需一台 macOS 上的模拟器） |
-| 装到自己的 iPhone | Apple ID（免费）在 Xcode 登录并选 Team，签名 7 天到期后需重签；或加入付费开发者计划（$99/年），可长期使用并走 TestFlight |
-| 上架 App Store | 付费开发者账号 + 审核 |
+三条路，都不经过 App Store 审核：
+
+| 方式 | 费用 | 有效期 | 需要什么 | 小组件 |
+| --- | --- | --- | --- | --- |
+| 免费 Apple ID 自签名（Sideloadly / AltStore） | 0 | 7 天，到期重签 | 一台 Windows 即可 | ✗ App Groups 不被免费证书支持 |
+| 付费开发者 Ad Hoc 分发 | $99/年 | 1 年 | 登记设备 UDID | ✓ |
+| TestFlight 内测 | $99/年 | 每个版本 90 天 | 仅需 beta 审核，不上商店 | ✓ |
+
+#### Windows 上完成自签名安装（无需 Mac）
+
+1. 从 Actions 产物下载 `PregnancyDesk-unsigned.ipa`。
+2. 安装 [Sideloadly](https://sideloadly.io)（iOS 设备连接还需安装 iTunes 或 Apple 设备驱动）。
+3. iPhone 用数据线连接电脑，在手机上点「信任此电脑」。
+4. 打开 Sideloadly，把 ipa 拖进去，`Apple ID` 填自己的账号，点 Start。
+   - 开了双重认证的账号，通常需要在 appleid.apple.com 生成一个 **App 专用密码** 填进去。
+   - 若提示 Bundle ID 冲突，勾选 `Change Bundle ID` 再签一次。
+5. 手机上：设置 → 通用 → VPN 与设备管理 → 信任你的开发者证书，然后就能打开 App。
+6. **7 天后过期**：重复第 4 步即可，同一 Bundle ID 覆盖安装，本地数据保留。想免手动续签，用 AltStore + AltServer，在同一 Wi-Fi 下自动刷新。
+
+免费证书的已知限制：不支持 App Groups，因此**小组件大概率读到空数据**；App 主体（首页、产检、每日、健康、报告、购物、设置、PDF 导出）不受影响。免费账号同时最多自签 3 个 App。
+
+#### 想要小组件也正常
+
+需使用付费开发者账号（$99/年），改用 Ad Hoc：在开发者后台登记设备 UDID，为 App 与 Widget 两个 target 配置 `group.com.example.pregnancydesk` 对应的 App Group，`xcodebuild -exportArchive` 导出已签名 ipa 后用 Apple Configurator 或直接安装。
 
 免费签名与证书配置属于账号侧操作，需要你本人登录 Apple 账号，这一步无法由代码完成。
